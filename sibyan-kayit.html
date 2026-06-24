@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Şehitler Proje Yurdu - Sıbyan Kayıt</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mobile-responsive.css" />
+  <link rel="stylesheet" href="color-refresh.css" />
+</head>
+<body class="admin-body compact-page sibyan-page">
+  <main class="detail-shell">
+    <section class="detail-hero small-hero sibyan-hero">
+      <div>
+        <button class="app-back-arrow-button" type="button" aria-label="Bir önceki sayfaya dön" data-app-back data-back-fallback="admin.html"><span aria-hidden="true">↩</span></button>
+        <h1>Sıbyan Kayıt</h1>
+        <p>Sıbyan talebe kayıtlarını ekle, takip et ve düzenle.</p>
+      </div>
+    </section>
+
+    <section class="sibyan-card">
+      <div class="sibyan-title-row">
+        <div>
+          <h2>Sıbyan Kayıt Listesi</h2>
+          <p>Yeni kayıt eklemek için form alanlarını doldurup kaydedin.</p>
+        </div>
+        <div class="sibyan-title-actions">
+        <button class="clear-button" id="sibyanFormFocusBtn" type="button">Kayıt Formu</button>
+        <button class="row-add-button" id="sibyanClearFormBtn" type="button">Formu Temizle</button>
+      </div>
+      </div>
+
+      <form class="sibyan-form" id="sibyanForm">
+        <label>Adı Soyadı
+          <input id="sibyanName" type="text" placeholder="Örn: Ahmet Said Kılıç" required />
+        </label>
+        <label>Veli Adı
+          <input id="sibyanParent" type="text" placeholder="Veli adı" />
+        </label>
+        <label>Telefon
+          <input id="sibyanPhone" type="tel" placeholder="05xx xxx xx xx" />
+        </label>
+        <label>Yaş
+          <input id="sibyanAge" type="number" min="3" max="12" placeholder="Yaş" />
+        </label>
+        <label>Not
+          <input id="sibyanNote" type="text" placeholder="Kısa not" />
+        </label>
+        <button class="save-button" type="submit">Kaydet</button>
+      </form>
+
+      <div class="sibyan-table-wrap">
+        <table class="sibyan-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Adı Soyadı</th>
+              <th>Veli</th>
+              <th>Telefon</th>
+              <th>Yaş</th>
+              <th>Not</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="sibyanBody"></tbody>
+        </table>
+      </div>
+
+      <div class="empty-note hidden" id="sibyanEmpty">Henüz sıbyan kaydı yok.</div>
+    </section>
+  </main>
+
+  <script src="storage-safe.js"></script>
+  <script src="sibyan-kayit.js"></script>
+  <script src="common-ui.js"></script>
+</body>
+</html>

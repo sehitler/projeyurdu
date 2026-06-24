@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Şehitler Proje Yurdu - Giriş</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mobile-responsive.css" />
+  <link rel="stylesheet" href="color-refresh.css" />
+</head>
+<body class="login-body clean-login-page">
+  <div class="clean-login-top">
+    <button class="top-login-button" id="openApplicationFormBtn" type="button">Başvuru Formu</button>
+    <button class="top-login-button" id="openStudentLoginBtn" type="button">Talebe Giriş</button>
+    <button class="top-login-button" id="openParentLoginBtn" type="button">Veli Giriş</button>
+    <button class="top-login-button admin-top-button" id="openAdminBtn" type="button">Yönetici Giriş</button>
+  </div>
+
+  <main class="clean-empty-stage" aria-label="Boş Orta Alan">
+    <div class="login-media-render" id="loginMediaRender"></div>
+  </main>
+
+  <section class="login-popup hidden" id="parentLoginPopup" aria-label="Veli Giriş Paneli">
+    <form class="entry-panel popup-panel" id="parentForm" autocomplete="off">
+      <button class="popup-close" type="button" data-close-popup>×</button>
+      <h2>Veli Giriş Paneli</h2>
+
+      <label for="parentTc">Kullanıcı Adı</label>
+      <input id="parentTc" type="text" />
+
+      <label for="parentPassword">Şifre</label>
+      <input id="parentPassword" type="password" />
+      <p class="login-warning" id="parentWarning" aria-live="polite"></p>
+
+      <button class="panel-button" id="parentLoginBtn" type="submit" disabled>Veli Paneline Gir</button>
+
+      <button class="forgot-link-button" type="button" data-forgot-user="parent">Kullanıcı Adımı Unuttum</button>
+
+    </form>
+  </section>
+
+  <section class="login-popup hidden" id="studentLoginPopup" aria-label="Talebe Giriş Paneli">
+    <form class="entry-panel popup-panel" id="studentLoginForm" autocomplete="off">
+      <button class="popup-close" type="button" data-close-popup>×</button>
+      <h2>Talebe Giriş Paneli</h2>
+
+      <label for="studentUser">Kullanıcı Adı</label>
+      <input id="studentUser" type="text" />
+
+      <label for="studentPassword">Şifre</label>
+      <input id="studentPassword" type="password" />
+      <p class="login-warning" id="studentWarning" aria-live="polite"></p>
+
+      <button class="panel-button secondary" id="studentLoginBtn" type="submit" disabled>Talebe Paneline Gir</button>
+
+      <button class="forgot-link-button" type="button" data-forgot-user="student">Kullanıcı Adımı Unuttum</button>
+
+    </form>
+  </section>
+
+  <div class="modal-backdrop hidden" id="adminModal">
+    <form class="admin-login" id="adminForm" autocomplete="off">
+      <button class="close-button" id="closeAdminBtn" type="button">×</button>
+      <h2>Yönetici Girişi</h2>
+
+      <label for="adminUser">Kullanıcı Adı</label>
+      <input id="adminUser" type="text" placeholder="admin" autocomplete="username" />
+
+      <label for="adminPassword" class="admin-password-disabled">Şifre</label>
+      <input id="adminPassword" class="admin-password-disabled" type="password" placeholder="Şifre" autocomplete="current-password" />
+      <p class="login-warning" id="adminWarning" aria-live="polite"></p>
+
+      <button class="panel-button" id="adminLoginBtn" type="submit">Yönetici Paneline Gir</button>
+
+      <button class="forgot-button" id="forgotAdminPassword" type="button">Şifremi Unuttum</button>
+      <div class="reset-box hidden" id="resetBox">
+        <a href="https://wa.me/905394542677?text=Kullan%C4%B1c%C4%B1%20ad%C4%B1m%C4%B1%20unuttum%2C%20l%C3%BCtfen%20bana%20yard%C4%B1mc%C4%B1%20olur%20musunuz%3F" target="_blank" rel="noopener">WhatsApp ile yardım iste</a>
+      </div>
+
+    </form>
+  </div>
+
+  <script src="storage-safe.js"></script>
+  <script src="common-ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

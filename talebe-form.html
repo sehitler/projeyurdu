@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Şehitler Proje Yurdu - Talebe Bilgi Formu</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mobile-responsive.css" />
+  <link rel="stylesheet" href="color-refresh.css" />
+</head>
+<body class="admin-body">
+  <main class="form-shell">
+    <section class="form-hero talebe-header-hero">
+      <div class="hero-heading-block talebe-header-block">
+        <div class="talebe-header-topline">
+          <button class="app-back-arrow-button" type="button" aria-label="Bir önceki sayfaya dön" data-app-back data-back-fallback="admin.html"><span aria-hidden="true">↩</span></button>
+          <h1>Talebe Bilgi Formu</h1>
+        </div>
+        <p class="talebe-header-note">Talebe ekleme ve düzenleme işlemleri bu form üzerinden yapılır.</p>
+      </div>
+    </section>
+
+    <section class="big-form-card">
+      <nav class="tabs compact-tabs status-tabs">
+        <button class="tab active" type="button" disabled>Talebe Bilgisi</button>
+        <button class="tab " type="button" disabled>E-Okul</button>
+        <button class="tab " type="button" disabled>Test</button>
+        <button class="tab " type="button" disabled>Deneme</button>
+        <button class="tab " type="button" disabled>Kitap</button>
+        <button class="tab " type="button" disabled>Rehberlik</button>
+        <button class="tab " type="button" disabled>Keyfiyet</button>
+        <button class="tab extra-tab" type="button" disabled><span class="tab-icon accounting" aria-hidden="true"></span><span class="tab-label">Muhasebe</span></button>
+        <button class="tab extra-tab" type="button" disabled><span class="tab-icon receipt" aria-hidden="true"></span><span class="tab-label">Zayiat Bilgisi</span></button>
+        <button class="tab extra-tab" type="button" disabled><span class="tab-icon settings" aria-hidden="true"></span><span class="tab-label">Moderatör</span></button>
+      </nav>
+
+      <section class="student-info-list-panel" id="studentInfoListPanel">
+        <div class="student-info-list-head">
+          <div>
+            <h2>Talebe Listesi</h2>
+
+          </div>
+          <div class="student-info-list-actions">
+            <button class="excel-button student-new-button student-list-action-button" id="newStudentFromListBtn" type="button">+ Yeni Talebe Ekle</button>
+            <button class="excel-button student-new-button student-list-action-button student-delete-list-button" id="deleteStudentFromListBtn" type="button">Talebe Sil</button>
+          </div>
+        </div>
+
+        <div class="student-info-table-wrap">
+          <table class="student-info-list-table">
+            <thead>
+              <tr>
+                <th>S.No</th>
+                <th>Adı Soyadı</th>
+                <th>Sınıfı</th>
+                <th>Veli Adı</th>
+                <th>Etüt Mesulü</th>
+                <th>Kayıt Tarihi</th>
+                <th>Talebelik Süresi</th>
+              </tr>
+            </thead>
+            <tbody id="studentInfoListBody"></tbody>
+          </table>
+        </div>
+
+        <div class="student-info-empty hidden" id="studentInfoEmpty">
+          <div>👨‍🎓 📋</div>
+          <h3>Henüz Talebe Kaydı Yok</h3>
+          <p>Yeni kayıt oluşturmak için “Yeni Talebe Ekle” butonuna basınız.</p>
+        </div>
+      </section>
+
+<form id="studentInfoForm" autocomplete="off">
+        <div class="form-title form-title-with-actions">
+          <div>
+            <h2>Talebe Bilgi Formu</h2>
+            <p>Kurumdaki Talebeye Dair Alanları Bu Bölümde Düzenleyiniz.</p>
+          </div>
+          <div class="excel-actions">
+            <button class="excel-button student-sheet-close hidden" id="studentSheetCloseBtn" type="button">Kapat</button>
+            <button class="excel-button update-top-button hidden" id="topEnableEditBtn" type="button">Güncelle</button>
+          </div>
+        </div>
+
+        <div class="form-grid single-form-grid student-info-form-layout">
+          <div class="form-column">
+            <div class="paired-field-row top-date-row">
+              <div class="paired-field">
+                <label for="registrationDate">Talebe Kayıt Tarihi <span class="required-star">*</span></label>
+                <input id="registrationDate" type="date" required placeholder="Tarih Seçiniz" autocomplete="off" inputmode="none">
+              </div>
+              <div class="paired-field">
+                <label for="registeredDays">Talebelik Süresi</label>
+                <input id="registeredDays" type="text" readonly value="0 Gün" />
+              </div>
+            </div>
+
+            <div class="paired-field-row">
+              <div class="field-label-box">T.C. <span class="required-star">*</span></div>
+              <input id="tc" type="text" inputmode="numeric" maxlength="11" required placeholder="11 Haneli T.C." />
+            </div>
+
+            <div class="paired-field-row">
+              <div class="field-label-box">Talebe Adı Soyadı <span class="required-star">*</span></div>
+              <input id="studentName" type="text" required placeholder="Adı Soyadı" />
+            </div>
+
+            <div class="paired-field-row">
+              <div class="field-label-box">Sınıfı <span class="required-star">*</span></div>
+              <select id="className" required>
+                <option value="">Seçiniz</option>
+                <option value="5. Sınıf">5. Sınıf</option>
+                <option value="6. Sınıf">6. Sınıf</option>
+                <option value="7. Sınıf">7. Sınıf</option>
+                <option value="8. Sınıf">8. Sınıf</option>
+              </select>
+            </div>
+
+            <div class="paired-field-row">
+              <div class="field-label-box">Şubesi <span class="required-star">*</span></div>
+              <select id="branch" required>
+                <option value="">Seçiniz</option>
+                <option value="A Şubesi">A Şubesi</option>
+                <option value="B Şubesi">B Şubesi</option>
+                <option value="C Şubesi">C Şubesi</option>
+                <option value="Ç Şubesi">Ç Şubesi</option>
+                <option value="D Şubesi">D Şubesi</option>
+                <option value="E Şubesi">E Şubesi</option>
+                <option value="F Şubesi">F Şubesi</option>
+                <option value="G Şubesi">G Şubesi</option>
+                <option value="Ğ Şubesi">Ğ Şubesi</option>
+                <option value="H Şubesi">H Şubesi</option>
+                <option value="I Şubesi">I Şubesi</option>
+                <option value="İ Şubesi">İ Şubesi</option>
+                <option value="J Şubesi">J Şubesi</option>
+                <option value="K Şubesi">K Şubesi</option>
+                <option value="L Şubesi">L Şubesi</option>
+                <option value="M Şubesi">M Şubesi</option>
+                <option value="N Şubesi">N Şubesi</option>
+                <option value="O Şubesi">O Şubesi</option>
+                <option value="Ö Şubesi">Ö Şubesi</option>
+                <option value="P Şubesi">P Şubesi</option>
+                <option value="R Şubesi">R Şubesi</option>
+                <option value="S Şubesi">S Şubesi</option>
+                <option value="Ş Şubesi">Ş Şubesi</option>
+                <option value="T Şubesi">T Şubesi</option>
+                <option value="U Şubesi">U Şubesi</option>
+                <option value="Ü Şubesi">Ü Şubesi</option>
+                <option value="V Şubesi">V Şubesi</option>
+                <option value="Y Şubesi">Y Şubesi</option>
+                <option value="Z Şubesi">Z Şubesi</option>
+              </select>
+            </div>
+
+            <div class="paired-field-row">
+              <div class="field-label-box">Okul Adı <span class="required-star">*</span></div>
+              <select id="schoolType" required>
+                <option value="">Seçiniz</option>
+                    <option value="19 Mayıs Ortaokulu">19 Mayıs Ortaokulu</option>
+                    <option value="7 Eylül Ortaokulu">7 Eylül Ortaokulu</option>
+                    <option value="50. Yıl Ortaokulu">50. Yıl Ortaokulu</option>
+                    <option value="Akçapınar İsmail Türk Ortaokulu">Akçapınar İsmail Türk Ortaokulu</option>
+                    <option value="Arif Canpoyraz Ortaokulu">Arif Canpoyraz Ortaokulu</option>
+                    <option value="Atatürk Ortaokulu">Atatürk Ortaokulu</option>
+                    <option value="Avşar Ortaokulu">Avşar Ortaokulu</option>
+                    <option value="Besime Elagöz Ortaokulu">Besime Elagöz Ortaokulu</option>
+                    <option value="Bozkır Ortaokulu">Bozkır Ortaokulu</option>
+                    <option value="Cemil Akyıldız Ortaokulu">Cemil Akyıldız Ortaokulu</option>
+                    <option value="Cumhuriyet Ortaokulu">Cumhuriyet Ortaokulu</option>
+                    <option value="Çampınar Ortaokulu">Çampınar Ortaokulu</option>
+                    <option value="Çatalköprü Ortaokulu">Çatalköprü Ortaokulu</option>
+                    <option value="Çıkrıkçı Yaşar Kazimet Aybars Ortaokulu">Çıkrıkçı Yaşar Kazimet Aybars Ortaokulu</option>
+                    <option value="Dağmarmara Niyazi Üzmez Ortaokulu">Dağmarmara Niyazi Üzmez Ortaokulu</option>
+                    <option value="Dağyeniköy Ortaokulu">Dağyeniköy Ortaokulu</option>
+                    <option value="Derbent Ortaokulu">Derbent Ortaokulu</option>
+                    <option value="Ertuğrul Gazi Ortaokulu">Ertuğrul Gazi Ortaokulu</option>
+                    <option value="Firdevs Gürel Ortaokulu">Firdevs Gürel Ortaokulu</option>
+                    <option value="Gazi Ortaokulu">Gazi Ortaokulu</option>
+                    <option value="Hacı Mukaddes Ahmet Altan Ortaokulu">Hacı Mukaddes Ahmet Altan Ortaokulu</option>
+                    <option value="Hasan Ferdi Turgutlu Ortaokulu">Hasan Ferdi Turgutlu Ortaokulu</option>
+                    <option value="Hasan Üzmez Ortaokulu">Hasan Üzmez Ortaokulu</option>
+                    <option value="İhsan Erturgut Ortaokulu">İhsan Erturgut Ortaokulu</option>
+                    <option value="Irlamaz Refik Pınar Ortaokulu">Irlamaz Refik Pınar Ortaokulu</option>
+                    <option value="İzzettin 75. Yıl Ortaokulu">İzzettin 75. Yıl Ortaokulu</option>
+                    <option value="Kurtuluş Ortaokulu">Kurtuluş Ortaokulu</option>
+                    <option value="Lütfi Duran Ortaokulu">Lütfi Duran Ortaokulu</option>
+                    <option value="Mehmet Akif Ersoy Ortaokulu">Mehmet Akif Ersoy Ortaokulu</option>
+                    <option value="Niyazi Üzmez İmam Hatip Ortaokulu">Niyazi Üzmez İmam Hatip Ortaokulu</option>
+                    <option value="Ortaköy Ortaokulu">Ortaköy Ortaokulu</option>
+                    <option value="Selvilitepe Ortaokulu">Selvilitepe Ortaokulu</option>
+                    <option value="Şadi Turgutlu Ortaokulu">Şadi Turgutlu Ortaokulu</option>
+                    <option value="Şehit Abdullah Tayyip Olçak Ortaokulu">Şehit Abdullah Tayyip Olçak Ortaokulu</option>
+                    <option value="Şehit Komando Onbaşı Ömer Balkan Ortaokulu">Şehit Komando Onbaşı Ömer Balkan Ortaokulu</option>
+                    <option value="TOKİ Şehit Komando Onbaşı Ömer Balkan Ortaokulu">TOKİ Şehit Komando Onbaşı Ömer Balkan Ortaokulu</option>
+                    <option value="Turgutlu İmam Hatip Ortaokulu">Turgutlu İmam Hatip Ortaokulu</option>
+                    <option value="Yıldırım Beyazıt Ortaokulu">Yıldırım Beyazıt Ortaokulu</option>
+                    <option value=" Kocatürk Ortaokulu"> Kocatürk Ortaokulu</option>
+                    <option value=" Turgutlu Bahçeşehir Koleji Ortaokulu"> Turgutlu Bahçeşehir Koleji Ortaokulu</option>
+                    <option value=" Turgutlu Bilgikent Ortaokulu"> Turgutlu Bilgikent Ortaokulu</option>
+                    <option value=" Turgutlu Final Ortaokulu"> Turgutlu Final Ortaokulu</option>
+                    <option value=" Turgutlu İsabet Ortaokulu"> Turgutlu İsabet Ortaokulu</option>
+                    <option value=" Turgutlu Mektebim Ortaokulu"> Turgutlu Mektebim Ortaokulu</option>
+                    <option value=" Manisa Turgutlu Kent Eğitim Ortaokulu"> Manisa Turgutlu Kent Eğitim Ortaokulu</option>
+              </select>
+            </div>
+
+            <div class="paired-field-row">
+              <div class="field-label-box">Etüt Mesulü <span class="required-star">*</span></div>
+              <input id="mentor" type="text" required placeholder="Adı Soyadı" />
+            </div>
+
+            <div class="paired-field-row two-pair-row">
+              <div class="field-label-box">Baba Adı Soyadı <span class="required-star">*</span></div>
+              <input id="fatherName" type="text" required placeholder="Adı Soyadı" />
+              <div class="field-label-box">Baba İletişim <span class="required-star">*</span></div>
+              <div class="phone-input-wrap"><input id="fatherPhone" type="text" inputmode="numeric" maxlength="12" required /><small>Lütfen 9 rakamıyla ve 0 kullanarak telefon numarası giriniz.</small></div>
+            </div>
+
+            <div class="paired-field-row two-pair-row">
+              <div class="field-label-box">Anne Adı Soyadı <span class="required-star">*</span></div>
+              <input id="motherName" type="text" required placeholder="Adı Soyadı" />
+              <div class="field-label-box">Anne İletişim <span class="required-star">*</span></div>
+              <div class="phone-input-wrap"><input id="motherPhone" type="text" inputmode="numeric" maxlength="12" required /><small>Lütfen 9 rakamıyla ve 0 kullanarak telefon numarası giriniz.</small></div>
+            </div>
+
+            <div class="paired-field-row">
+              <div class="field-label-box">Anne Baba Durumu <span class="required-star">*</span></div>
+              <select id="parentStatus" required>
+                <option value="">Seçiniz</option>
+                <option value="Anne Baba Beraber">Anne Baba Beraber</option>
+                <option value="Anne Baba Ayrı">Anne Baba Ayrı</option>
+                <option value="Anne Vefat">Anne Vefat</option>
+                <option value="Baba Vefat">Baba Vefat</option>
+                <option value="Anne Baba Vefat">Anne Baba Vefat</option>
+              </select>
+            </div>
+
+            <div class="paired-field-row">
+              <div class="field-label-box">Kardeş Sayısı <span class="required-star">*</span></div>
+              <input id="siblingCount" type="number" min="0" step="1" required />
+            </div>
+
+            <div class="paired-field-row health-row">
+              <div class="field-label-box">Geçirdiği Rahatsızlık Var Mı? <span class="required-star">*</span></div>
+              <select id="illnessStatus" required>
+                <option value="">Seçiniz</option>
+                <option value="Yok">Yok</option>
+                <option value="Var">Var</option>
+              </select>
+              <div class="conditional-field hidden" id="illnessDetailBox">
+                <label for="illness">Rahatsızlık Açıklaması <span class="required-star">*</span></label>
+                <textarea id="illness"></textarea>
+              </div>
+            </div>
+
+            <div class="paired-field-row health-row">
+              <div class="field-label-box">Sürekli Kullandığı İlaç Var Mı? <span class="required-star">*</span></div>
+              <select id="medicineStatus" required>
+                <option value="">Seçiniz</option>
+                <option value="Yok">Kullandığı İlaç Yok</option>
+                <option value="Var">Kullandığı İlaç Var</option>
+              </select>
+              <div class="conditional-field hidden" id="medicineDetailBox">
+                <label for="medicine">İlaç Açıklaması <span class="required-star">*</span></label>
+                <textarea id="medicine" placeholder="Hangi ilacı kullandığı ve ne için kullandığı"></textarea>
+              </div>
+            </div>
+
+            <div class="private-note-row">
+              <label for="privateNote"> Not</label>
+              <textarea id="privateNote"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions bottom-nav-actions">
+          <button class="update-pill form-home-button bottom-home-button" id="clearBtn" type="button">Temizle</button>
+          <button class="update-pill form-home-button form-update-button bottom-update-button" type="submit">Kaydet</button>
+        </div>
+
+      </form>
+    </section>
+  </main>
+
+  <script src="storage-safe.js"></script>
+  <script src="student-form.js"></script>
+  <script src="common-ui.js"></script>
+</body>
+</html>

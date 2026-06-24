@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Şehitler Proje Yurdu - Yurt Keyfiyet</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mobile-responsive.css" />
+  <link rel="stylesheet" href="color-refresh.css" />
+</head>
+<body class="admin-body compact-page keyfiyet-static-page">
+  <main class="detail-shell keyfiyet-static-shell">
+    <section class="detail-hero small-hero keyfiyet-static-hero">
+      <div>
+        <button class="app-back-arrow-button" type="button" aria-label="Bir önceki sayfaya dön" data-app-back data-back-fallback="admin.html"><span aria-hidden="true">↩</span></button>
+        <h1 id="keyfiyetStudentTitle">Ahmet Buğra Aydın</h1>
+        <p id="keyfiyetStudentSubTitle">6.Sınıf • Tahir Sezer</p>
+      </div>
+    </section>
+
+    <section class="keyfiyet-static-card">
+      <nav class="tabs compact-tabs status-tabs keyfiyet-static-tabs">
+        <button class="tab" type="button" disabled>Talebe Rapor</button>
+        <button class="tab" type="button" disabled>E-Okul</button>
+        <button class="tab" type="button" disabled>Test</button>
+        <button class="tab" type="button" disabled>Deneme</button>
+        <button class="tab" type="button" disabled>Kitap</button>
+        <button class="tab" type="button" disabled>Rehberlik</button>
+        <button class="tab active" type="button" disabled>Yurt Notu</button>
+        <button class="tab extra-tab" type="button" disabled><span class="tab-icon accounting" aria-hidden="true"></span><span class="tab-label">Muhasebe</span></button>
+        <button class="tab extra-tab" type="button" disabled><span class="tab-icon receipt" aria-hidden="true"></span><span class="tab-label">Zayiat Bilgisi</span></button>
+        <button class="tab extra-tab" type="button" disabled><span class="tab-icon settings" aria-hidden="true"></span><span class="tab-label">Moderatör</span></button>
+      </nav>
+
+      <div class="keyfiyet-static-inner">
+        <div class="keyfiyet-static-title-row keyfiyet-toolbar-row">
+          <div class="keyfiyet-toolbar">
+            <div class="keyfiyet-toolbar-title unified-page-title">🏠 Yurt Keyfiyet Sayfası</div>
+            <div class="keyfiyet-control-group keyfiyet-student-group">
+              <label for="keyfiyetStudentSelect">Talebe Seçimi</label>
+              <select id="keyfiyetStudentSelect"></select>
+            </div>
+            <div class="keyfiyet-control-group keyfiyet-month-group">
+              <label for="keyfiyetAddMonthSelect">Görüntülenecek Ay</label>
+              <select id="keyfiyetAddMonthSelect">
+            <option value="">Ay seçilmedi</option></select>
+            </div>
+            <button type="button" class="mini-action keyfiyet-inline-btn" id="keyfiyetAddMonthBtn">+ Ay Ekle</button>
+            <button type="button" class="mini-action keyfiyet-inline-btn static-outline" id="keyfiyetRemoveMonthBtn">🗑️ Ay Sil</button>
+            <div class="keyfiyet-control-group keyfiyet-remove-group">
+              <label for="keyfiyetRemoveMonthSelect">Silinecek Ay</label>
+              <select id="keyfiyetRemoveMonthSelect">
+            <option value="">Ay seçilmedi</option></select>
+            </div>
+          </div>
+        </div>
+
+        <section class="keyfiyet-summary-grid">
+          <article class="sum-card">
+            <div class="sum-icon teal">📊</div>
+            <div><span>Genel Ortalama</span><strong><b id="keyfiyetGeneralAverage">0</b> <small>/100</small></strong></div>
+          </article>
+          <article class="sum-card">
+            <div class="sum-icon green">🏆</div>
+            <div><span>En Başarılı Ay</span><strong class="green-txt" id="keyfiyetBestMonth">-</strong></div>
+          </article>
+          <article class="sum-card">
+            <div class="sum-icon red">📉</div>
+            <div><span>En Düşük Ay</span><strong class="red-txt" id="keyfiyetWeakMonth">-</strong></div>
+          </article>
+          <article class="sum-card">
+            <div class="sum-icon blue">✩</div>
+            <div><span>Çok İyi Oranı</span><strong class="blue-txt" id="keyfiyetExcellentRate">%0</strong></div>
+          </article>
+          <article class="sum-card keyfiyet-student-rank-card">
+            <div class="sum-icon green">🏅</div>
+            <div><span>En Yüksek</span><strong class="green-txt" id="keyfiyetBestStudent">-</strong><small id="keyfiyetBestStudentAvg"></small></div>
+          </article>
+          <article class="sum-card keyfiyet-student-rank-card">
+            <div class="sum-icon red">📉</div>
+            <div><span>En Düşük</span><strong class="red-txt" id="keyfiyetWeakStudent">-</strong><small id="keyfiyetWeakStudentAvg"></small></div>
+          </article>
+        </section>
+
+        <div class="keyfiyet-table-wrap">
+          <table class="keyfiyet-table">
+            <thead id="keyfiyetHead"></thead>
+            <tbody id="keyfiyetBody"></tbody>
+          </table>
+        </div>
+
+        <section class="keyfiyet-legend">
+          <span class="legend-title">Puan Aralıkları (Lejant)</span>
+          <div class="legend-chip good"><b>★</b> Çok İyi <em>90–100</em></div>
+          <div class="legend-chip nice"><b>👍</b> İyi <em>75–89</em></div>
+          <div class="legend-chip normal"><b>☺</b> Normal <em>60–74</em></div>
+          <div class="legend-chip medium"><b>!</b> Orta <em>45–59</em></div>
+          <div class="legend-chip bad"><b>☹</b> Zayıf <em>0–44</em></div>
+        </section>
+
+        <section class="keyfiyet-insights" aria-label="Otomatik keyfiyet notları">
+          <div class="keyfiyet-insights-title">💡 Otomatik Keyfiyet Notları</div>
+          <div id="keyfiyetInsightList" class="keyfiyet-insight-list">Veri girildikçe öneriler burada görünecek.</div>
+        </section>
+
+        <div class="keyfiyet-bottom-actions">
+          <button type="button" id="keyfiyetClearBtn" class="clear-button">🗑️ Temizle</button>
+          <button type="button" id="keyfiyetRefreshBtn" class="mini-action static-outline">✎ Güncelle</button>
+          <button type="button" id="keyfiyetSaveBtn" class="save-button">💾 Kaydet</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="storage-safe.js"></script>
+  <script src="unsaved-guard.js"></script>
+  <script src="yurt-notu.js"></script>
+  <script src="common-ui.js"></script>
+</body>
+</html>

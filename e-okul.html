@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Şehitler Proje Yurdu - E-Okul Not Takip</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mobile-responsive.css" />
+  <link rel="stylesheet" href="color-refresh.css" />
+</head>
+<body class="admin-body compact-page">
+  <main class="detail-shell">
+    <section class="detail-hero small-hero eokul-modern-hero">
+      <div class="eokul-modern-title-row">
+        <button class="app-back-arrow-button" type="button" aria-label="Bir önceki sayfaya dön" data-app-back data-back-fallback="admin.html"><span aria-hidden="true">↩</span></button>
+
+        <div class="eokul-modern-title-copy">
+          <h1 id="studentTitle">Talebe Okul Not Bilgileri</h1>
+          <p id="studentSubTitle">E-Okul not, dönem ortalaması ve belge durumları</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="eokul-card compact-card">
+      <nav class="tabs compact-tabs status-tabs">
+        <button class="tab " type="button" disabled>Talebe Rapor</button>
+        <button class="tab active" type="button" disabled>E-Okul</button>
+        <button class="tab " type="button" disabled>Test</button>
+        <button class="tab " type="button" disabled>Deneme</button>
+        <button class="tab " type="button" disabled>Kitap</button>
+        <button class="tab " type="button" disabled>Rehberlik</button>
+        <button class="tab " type="button" disabled>Keyfiyet</button>
+        <button class="tab extra-tab" type="button" disabled><span class="tab-icon accounting" aria-hidden="true"></span><span class="tab-label">Muhasebe</span></button>
+        <button class="tab extra-tab" type="button" disabled><span class="tab-icon receipt" aria-hidden="true"></span><span class="tab-label">Zayiat Bilgisi</span></button>
+        <button class="tab extra-tab" type="button" disabled><span class="tab-icon settings" aria-hidden="true"></span><span class="tab-label">Moderatör</span></button>
+      </nav>
+
+      <div class="eokul-top compact-top">
+        <div>
+          <h2>Not Takip</h2>
+          <p class="eokul-page-note">Ders notlarını gir, dönem ortalamasını ve belge durumunu tek ekranda takip et.</p>
+          <div class="eokul-not-summary-strip" id="eokulNotSummaryStrip" aria-label="E-Okul genel not özeti">
+            <article><span>1. Dönem</span><strong id="listTerm1Average">0,0</strong></article>
+            <article><span>2. Dönem</span><strong id="listTerm2Average">0,0</strong></article>
+            <article><span>Yıl Sonu</span><strong id="listYearAverage">0,0</strong></article>
+            <article><span>Takdir</span><strong id="listTakdirCount">0</strong></article>
+            <article><span>Teşekkür</span><strong id="listTesekkurCount">0</strong></article>
+            <article><span>Zayıf</span><strong id="listWeakCount">0</strong></article>
+          </div>
+          <div class="student-select-line simple-student-line">
+            <select id="gradeStudentSelect" aria-label="Talebe seçimi"></select>
+          </div>
+        </div>
+      </div>
+
+      <section class="eokul-student-list-card" id="eokulStudentListCard">
+        <div class="eokul-student-list-head">
+          <div>
+            <h3>Talebe Not Listesi</h3>
+            <p>No, ad soyad, sınıf, dönem ortalamaları, yıl sonu ve belge durumunu buradan takip edin.</p>
+          </div>
+        </div>
+        <div class="eokul-student-list-wrap">
+          <table class="eokul-student-list-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Adı Soyadı</th>
+                <th>Sınıfı</th>
+                <th>1. Dönem</th>
+                <th>2. Dönem</th>
+                <th>Yıl Sonu</th>
+                <th>Belge Durumu</th>
+              </tr>
+            </thead>
+            <tbody id="eokulStudentListBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="eokul-grade-entry-head" id="eokulGradeEntryHead">
+        <button class="eokul-modal-close" id="eokulModalCloseBtn" type="button" aria-label="Not giriş sayfasını kapat">×</button>
+        <div>
+          <button class="back-to-list-button" id="backToEokulListBtn" type="button">‹ Listeye Dön</button>
+          <h2 id="gradeEntryStudentName">Not Girişi</h2>
+          <p id="gradeEntryStudentInfo">Talebe seçilmedi.</p>
+        </div>
+        <div class="eokul-grade-entry-actions">
+          <div class="period-buttons grade-entry-periods">
+            <button class="period-button active" id="showTerm1Btn" type="button" data-show-term="1">1. Dönem</button>
+            <button class="period-button" id="showTerm2Btn" type="button" data-show-term="2">2. Dönem</button>
+          </div>
+          <div class="row-tools grade-entry-tools">
+            <button class="row-add-button" type="button" data-auto-courses="1">📚 Dersleri Getir</button>
+            <button class="row-add-button" type="button" data-add-row="1">➕ Ekle</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="grade-section" id="term1Section">
+        <div class="grade-title-row">
+          <h3>1. DÖNEM NOTLARI</h3>
+          <div class="row-tools">
+            <button class="row-add-button" type="button" data-auto-courses="1">Dersleri Getir</button>
+            <button class="row-add-button" type="button" data-add-row="1">Ekle</button>
+          </div>
+        </div>
+        <p class="grade-code-hint">Yazılı, etkinlik ve proje puanlarını gruplandırılmış başlıklara göre girin.</p>
+
+        <div class="grade-table-wrap">
+          <table class="grade-table compact-grade-table">
+            <colgroup>
+              <col class="col-action">
+              <col class="col-no">
+              <col class="col-course">
+              <col class="col-hour">
+              <col class="col-grade">
+              <col class="col-grade">
+              <col class="col-grade">
+              <col class="col-grade">
+              <col class="col-grade">
+              <col class="col-grade">
+              <col class="col-grade">
+              <col class="col-average">
+              <col class="col-status">
+            </colgroup>
+            <thead class="grouped-grade-head">
+              <tr>
+                <th rowspan="2" class="grade-sticky-head">İşlem</th>
+                <th rowspan="2" class="grade-sticky-head">No</th>
+                <th rowspan="2" class="grade-sticky-head">Ders</th>
+                <th rowspan="2" class="grade-sticky-head">Saat</th>
+                <th colspan="2" class="grade-group-head exam-group">Sınav Puanları</th>
+                <th colspan="3" class="grade-group-head activity-group">Ders Etkinlikleri</th>
+                <th colspan="2" class="grade-group-head project-group">Projeler</th>
+                <th rowspan="2" class="grade-sticky-head">Ort.</th>
+                <th rowspan="2" class="grade-sticky-head">Durum</th>
+              </tr>
+              <tr class="grade-sub-head">
+                <th title="1. Yazılı">1</th>
+                <th title="2. Yazılı">2</th>
+                <th title="Etkinlik 1">1</th>
+                <th title="Etkinlik 2">2</th>
+                <th title="Etkinlik 3">3</th>
+                <th title="Proje 1">1</th>
+                <th title="Proje 2">2</th>
+              </tr>
+            </thead>
+            <tbody id="term1Body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="grade-section hidden" id="term2Section">
+        <div class="grade-title-row">
+          <h3>2. DÖNEM NOTLARI</h3>
+          <div class="row-tools">
+            <button class="row-add-button" type="button" data-auto-courses="2">Dersleri Getir</button>
+            <button class="row-add-button" type="button" data-add-row="2">Ekle</button>
+          </div>
+        </div>
+        <p class="grade-code-hint">Yazılı, etkinlik ve proje puanlarını gruplandırılmış başlıklara göre girin.</p>
+
+        <div class="grade-table-wrap">
+          <table class="grade-table compact-grade-table">
+            <colgroup>
+              <col class="col-action">
+              <col class="col-no">
+              <col class="col-course">
+              <col class="col-hour">
+              <col class="col-grade">
+              <col class="col-grade">
+              <col class="col-grade">
+              <col class="col-grade">
+              <col class="col-grade">
+              <col class="col-grade">
+              <col class="col-grade">
+              <col class="col-average">
+              <col class="col-status">
+            </colgroup>
+            <thead class="grouped-grade-head">
+              <tr>
+                <th rowspan="2" class="grade-sticky-head">İşlem</th>
+                <th rowspan="2" class="grade-sticky-head">No</th>
+                <th rowspan="2" class="grade-sticky-head">Ders</th>
+                <th rowspan="2" class="grade-sticky-head">Saat</th>
+                <th colspan="2" class="grade-group-head exam-group">Sınav Puanları</th>
+                <th colspan="3" class="grade-group-head activity-group">Ders Etkinlikleri</th>
+                <th colspan="2" class="grade-group-head project-group">Projeler</th>
+                <th rowspan="2" class="grade-sticky-head">Ort.</th>
+                <th rowspan="2" class="grade-sticky-head">Durum</th>
+              </tr>
+              <tr class="grade-sub-head">
+                <th title="1. Yazılı">1</th>
+                <th title="2. Yazılı">2</th>
+                <th title="Etkinlik 1">1</th>
+                <th title="Etkinlik 2">2</th>
+                <th title="Etkinlik 3">3</th>
+                <th title="Proje 1">1</th>
+                <th title="Proje 2">2</th>
+              </tr>
+            </thead>
+            <tbody id="term2Body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="summary-grid compact-summary">
+        <article class="summary-card eokul-summary-card term-card"><div class="summary-icon">1D</div><div><span>1. Dönem</span><strong id="term1Average">0</strong><small>Dönem ortalaması</small></div></article>
+        <article class="summary-card eokul-summary-card term-card"><div class="summary-icon">2D</div><div><span>2. Dönem</span><strong id="term2Average">0</strong><small>Dönem ortalaması</small></div></article>
+        <article class="summary-card eokul-summary-card year-card"><div class="summary-icon">YS</div><div><span>Yıl Sonu</span><strong id="yearAverageDetail">0</strong><small>Genel ortalama</small></div></article>
+        <article class="summary-card eokul-summary-card certificate-card"><div class="summary-icon">BL</div><div><span>Belge</span><strong id="certificateStatus">Belge yok</strong><small>Başarı belgesi</small></div></article>
+      </section>
+
+      <div class="eokul-action-strip">
+        <div class="eokul-action-note">
+          <strong>İşlem alanı</strong>
+          <span>Düzenlemeleri tamamladıktan sonra kaydedin.</span>
+        </div>
+        <div class="form-actions detail-save-actions">
+          <button class="clear-button" id="clearGradesBtn" class="eokul-bottom-action eokul-clear-action" type="button">Temizle</button>
+          <button class="report-button" id="createPdfReportBtn" class="eokul-bottom-action eokul-report-action" type="button">Rapor</button>
+          <button class="save-button" id="saveGradesBtn" class="eokul-bottom-action eokul-save-action" type="button">Kaydet</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <datalist id="courseOptions"></datalist>
+  <script src="storage-safe.js"></script>
+  <script src="unsaved-guard.js"></script>
+  <script src="e-okul.js"></script>
+  <script src="common-ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Şehitler Proje Yurdu - Talebe Ayrılış</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mobile-responsive.css" />
+  <link rel="stylesheet" href="color-refresh.css" />
+</head>
+<body class="admin-body compact-page exit-page">
+  <main class="detail-shell">
+    <section class="exit-hero">
+      <div>
+        <button class="app-back-arrow-button" type="button" aria-label="Bir önceki sayfaya dön" data-app-back data-back-fallback="admin.html"><span aria-hidden="true">↩</span></button>
+        <h1>Talebe Ayrılış İşlemi</h1>
+        <p>Ayrılacak talebeyi seçip ayrılış bilgisini kaydediniz.</p>
+      </div>
+    </section>
+
+    <section class="exit-card">
+      <form id="exitForm" autocomplete="off">
+        <label for="exitStudent">Lütfen ayrılacak olan talebeyi seçiniz</label>
+        <select id="exitStudent" required>
+          <option value="">Talebe seçiniz</option>
+        </select>
+
+        <label for="exitDate">Tarih seçin</label>
+        <input id="exitDate" type="date" required placeholder="Tarih Seçiniz" autocomplete="off" inputmode="none">
+
+        <label for="exitNote">Ayrılma açıklaması</label>
+        <textarea id="exitNote" placeholder="Ayrılma bilgisini buraya yazınız"></textarea>
+
+        <label for="staffOpinion">Personel görüşü</label>
+        <textarea id="staffOpinion" placeholder="Personel görüşünü buraya yazınız"></textarea>
+
+        <div id="exitWarning" class="form-inline-warning" aria-live="polite"></div>
+
+        <div class="form-actions">
+          <a class="clear-button exit-cancel" href="admin.html">Vazgeç</a>
+          <button class="save-button exit-save" type="submit">Bilgileri Kaydet</button>
+        </div>
+
+      </form>
+    </section>
+  </main>
+
+  <script src="storage-safe.js"></script>
+  <script src="talebe-ayrilis.js"></script>
+  <script src="common-ui.js"></script>
+</body>
+</html>

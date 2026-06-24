@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Şehitler Proje Yurdu - Rehberlik</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mobile-responsive.css" />
+  <link rel="stylesheet" href="color-refresh.css" />
+</head>
+<body class="admin-body compact-page rehberlik-page">
+  <main class="detail-shell">
+    <section class="detail-hero small-hero rehberlik-hero">
+      <div class="rehberlik-hero-content">
+        <div class="rehberlik-hero-topline">
+          <button class="app-back-arrow-button" type="button" aria-label="Bir önceki sayfaya dön" data-app-back data-back-fallback="yonetim-paneli.html"><span aria-hidden="true">↩</span></button>
+          <h1>Rehberlik</h1>
+        </div>
+        <p class="rehberlik-hero-note">Talebelerin rehberlik görüşmelerini görüntüleyin, takip edin ve raporlayın.</p>
+      </div>
+    </section>
+
+    <section class="rehberlik-list-card">
+      <div class="rehberlik-table-wrap">
+        <table class="rehberlik-table">
+          <thead>
+            <tr>
+              <th>Sıra No</th>
+              <th>Adı Soyadı</th>
+              <th>Sınıfı</th>
+              <th>Etüt Mesulü</th>
+              <th>Rehberlik Tarihi</th>
+              <th>Rehberlik Adedi</th>
+              <th>Rehberlik Rapor</th>
+              <th>Rapor Oluştur</th>
+            </tr>
+          </thead>
+          <tbody id="rehberlikListBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <section class="rehberlik-modal hidden" id="rehberlikModal" aria-hidden="true">
+    <div class="rehberlik-backdrop" id="rehberlikBackdrop"></div>
+    <article class="rehberlik-panel" role="dialog" aria-modal="true" aria-labelledby="rehberlikModalTitle">
+      <header class="rehberlik-panel-head">
+        <div>
+          <p>Şehitler Proje Yurdu</p>
+          <h2 id="rehberlikModalTitle">Rehberlik Rapor</h2>
+          <span id="rehberlikStudentInfo">Talebe seçilmedi.</span>
+        </div>
+        <div class="rehberlik-panel-actions">
+          <button class="rehberlik-add-btn" id="rehberlikAddBtn" type="button">Görüşme Ekle</button>
+          <button class="rehberlik-close" id="rehberlikCloseBtn" type="button">Kapat</button>
+        </div>
+      </header>
+      <div class="rehberlik-report-list" id="rehberlikReportList"></div>
+    </article>
+  </section>
+
+  <section class="rehberlik-add-modal hidden" id="rehberlikAddModal" aria-hidden="true">
+    <div class="rehberlik-add-backdrop" id="rehberlikAddBackdrop"></div>
+
+    <article class="rehberlik-a5-panel" role="dialog" aria-modal="true" aria-labelledby="rehberlikAddTitle">
+      <header class="rehberlik-a5-head">
+        <div>
+          <p>Şehitler Proje Yurdu</p>
+          <h2 id="rehberlikAddTitle">Görüşme Ekle</h2>
+          <span id="rehberlikAddStudentInfo">Talebe seçilmedi.</span>
+        </div>
+        <button class="rehberlik-a5-close" id="rehberlikAddCloseBtn" type="button">Kapat</button>
+      </header>
+
+                  <form class="rehberlik-clean-form" id="rehberlikAddForm">
+        <div class="rehberlik-clean-row rehberlik-clean-row-3">
+          <label class="rehberlik-clean-field">
+            <span>Görüşme Tarihi</span>
+            <input id="rehberlikDate" type="date" />
+          </label>
+
+          <label class="rehberlik-clean-field">
+            <span>Görüşmeyi Yapan Personel</span>
+            <select id="rehberlikPersonel">
+              <option value="">Personel seçiniz</option>
+            </select>
+          </label>
+
+          <label class="rehberlik-clean-field">
+            <span>Görevi</span>
+            <input id="rehberlikPersonelDuty" type="text" value="" readonly placeholder="Personel görevi otomatik gelir" />
+          </label>
+        </div>
+
+        <div class="rehberlik-clean-row rehberlik-clean-row-4">
+          <label class="rehberlik-clean-field">
+            <span>Görüşme Türü</span>
+            <select id="rehberlikType">
+              <option>Genel Görüşme</option>
+              <option>Akademik Görüşme</option>
+              <option>Davranış Görüşmesi</option>
+              <option>Veli Görüşmesi</option>
+              <option>Risk Takip Görüşmesi</option>
+              <option>Motivasyon Görüşmesi</option>
+              <option>Özel Görüşme</option>
+            </select>
+          </label>
+
+          <label class="rehberlik-clean-field">
+            <span>Takip Durumu</span>
+            <select id="rehberlikFollowStatus">
+              <option>Ciddi Takip</option>
+              <option>Normal Takip</option>
+              <option selected>Genel Takip</option>
+            </select>
+          </label>
+
+          <label class="rehberlik-clean-field">
+            <span>Zayiat / Risk Oranı</span>
+            <select id="rehberlikRiskRate">
+              <option>Çok Düşük</option>
+              <option>Düşük</option>
+              <option selected>Normal</option>
+              <option>Orta</option>
+              <option>Yüksek</option>
+              <option>Çok Yüksek</option>
+            </select>
+          </label>
+
+          <label class="rehberlik-clean-field">
+            <span>Görüşme Puanı</span>
+            <input id="rehberlikScore" type="number" min="0" max="100" value="0" />
+          </label>
+        </div>
+
+        <label class="rehberlik-clean-note">
+          <span>Görüşme Bilgisi</span>
+          <textarea id="rehberlikNote" rows="7" placeholder="Görüşme bilgisini yazınız..."></textarea>
+        </label>
+      </form>
+
+      <footer class="rehberlik-a5-actions">
+        <button class="rehberlik-a5-clear" id="rehberlikClearBtn" type="button">Temizle</button>
+        <button class="rehberlik-a5-save" id="rehberlikSaveBtn" type="button">Kaydet</button>
+      </footer>
+    </article>
+  </section>
+
+  <script src="storage-safe.js"></script>
+
+  <script src="common-ui.js"></script>
+
+  <script src="rehberlik.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Şehitler Proje Yurdu - Admin Sayfası</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mobile-responsive.css" />
+  <link rel="stylesheet" href="color-refresh.css" />
+</head>
+<body class="admin-body compact-page settings-page">
+  <main class="detail-shell">
+    <section class="detail-hero small-hero settings-hero">
+      <div>
+        <button class="app-back-arrow-button" type="button" aria-label="Bir önceki sayfaya dön" data-app-back data-back-fallback="admin.html"><span aria-hidden="true">↩</span></button>
+        <h1>Admin Sayfası</h1>
+        <p>Kullanıcı adı, şifre, talebe giriş bilgileri ve giriş ekranı içerikleri buradan düzenlenir.</p>
+      </div>
+    </section>
+
+    <section class="settings-grid">
+      <article class="settings-card">
+        <h2>Yönetici Giriş Bilgileri</h2>
+        <p>İlk giriş ekranındaki yönetici kullanıcı adı ve şifresini buradan değiştirebilirsiniz.</p>
+
+        <label for="adminUsername">Yönetici Kullanıcı Adı</label>
+        <input id="adminUsername" type="text" />
+
+        <label for="adminPassword">Yönetici Şifresi</label>
+        <input id="adminPassword" type="text" />
+
+        <button class="save-button settings-save" id="saveAdminSettings" type="button">Kaydet</button>
+
+      </article>
+
+      <article class="settings-card">
+        <h2>Talebe / Veli Şifre Yönetimi</h2>
+        <p>Seçilen talebenin veli ve talebe giriş bilgilerini güncelleyebilirsiniz.</p>
+
+        <label for="settingsStudentSelect">Talebe Seç</label>
+        <select id="settingsStudentSelect"></select>
+
+        <div class="settings-info-box">
+          <span>Veli Kullanıcı Adı</span>
+          <strong id="parentUserInfo">-</strong>
+        </div>
+
+        <label for="parentPasswordEdit">Veli Şifresi</label>
+        <input id="parentPasswordEdit" type="text" />
+
+        <div class="settings-info-box">
+          <span>Talebe Kullanıcı Adı</span>
+          <strong id="studentUserInfo">-</strong>
+        </div>
+
+        <label for="studentPasswordEdit">Talebe Şifresi</label>
+        <input id="studentPasswordEdit" type="text" />
+
+        <div class="settings-actions-row password-actions">
+          <button class="save-button settings-save" id="updateStudentPasswords" type="button">Güncelle</button>
+          <button class="save-button settings-save" id="saveStudentPasswords" type="button">Şifreleri Kaydet</button>
+        </div>
+
+      </article>
+
+      <article class="settings-card">
+        <h2>Admin Sayfası Giriş Kullanıcıları</h2>
+        <p>Admin sayfasındaki kod alanı ve özel ayar bölümleri için kullanıcı adı ve şifre tanımlayabilirsiniz.</p>
+
+        <label for="codeUserName">Kullanıcı Adı</label>
+        <input id="codeUserName" type="text" />
+
+        <label for="codeUserPassword">Kullanıcı Şifresi</label>
+        <input id="codeUserPassword" type="text" />
+
+        <div class="settings-actions-row">
+          <button class="save-button settings-save" id="addCodeUserBtn" type="button">Ekle</button>
+          <button class="save-button settings-save" id="updateCodeUserBtn" type="button">Güncelle</button>
+          <button class="save-button settings-save" id="saveCodeUserBtn" type="button">Kaydet</button>
+          <button class="clear-button settings-delete" id="deleteCodeUserBtn" type="button" aria-label="Seçili kullanıcıyı sil">🗑️ Sil</button>
+        </div>
+
+        <div class="code-user-list" id="codeUserList"></div>
+
+      </article>
+
+      <article class="settings-card">
+        <h2>Admin Sayfası Girişi</h2>
+        <p>Admin sayfası özel kod alanını açmak için bu bölümden kullanıcı adı ve şifre ile giriş yapınız.</p>
+
+        <label for="codeLoginUser">Kullanıcı Adı</label>
+        <input id="codeLoginUser" type="text" />
+
+        <label for="codeLoginPassword">Kullanıcı Şifresi</label>
+        <input id="codeLoginPassword" type="password" />
+
+        <button class="save-button settings-save" id="loginCodeAreaBtn" type="button">Admin Sayfasına Gir</button>
+        <button class="clear-button settings-save hidden" id="logoutCodeAreaBtn" type="button">Admin Sayfasından Çık</button>
+
+      </article>
+
+      <article class="settings-card wide-card code-area-locked" id="codeAreaCard">
+        <h2>Giriş Ekranı Orta Alan Kodu</h2>
+        <p>İlk giriş ekranının orta bölümüne video, iframe, slide veya bilgilendirme kodu eklemek için burayı kullanabilirsiniz.</p>
+
+        <div class="locked-code-message" id="lockedCodeMessage">
+          <strong>🔒 Kod alanı kilitli</strong>
+          <span>Bu alanı açmak için yukarıdaki Admin Sayfası Girişi bölümünden yetkili kullanıcı ile giriş yapınız.</span>
+        </div>
+
+        <div class="code-editor-area hidden" id="codeEditorArea">
+          <label for="loginMediaCode">HTML / Video / Slide Kodu</label>
+          <textarea id="loginMediaCode" rows="8" placeholder="Örneğin YouTube iframe kodu veya görsel/duyuru HTML kodu"></textarea>
+
+          <div class="settings-actions-row">
+            <button class="clear-button" id="clearLoginMediaCode" type="button">Temizle</button>
+            <button class="save-button" id="saveLoginMediaCode" type="button">Kodu Kaydet</button>
+          </div>
+
+        </div>
+      </article>
+
+      <article class="settings-card wide-card">
+        <h2>Giriş Ekranı Ön İzleme</h2>
+        <div class="settings-preview" id="loginMediaPreview">
+          <span>Ön İzleme Alanı</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="storage-safe.js"></script>
+  <script src="admin-sayfasi.js"></script>
+  <script src="common-ui.js"></script>
+</body>
+</html>

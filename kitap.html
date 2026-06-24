@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Şehitler Proje Yurdu - Kitap Okuma</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mobile-responsive.css" />
+  <link rel="stylesheet" href="color-refresh.css" />
+
+  <style>
+    .book-follow-page {
+      background: #f8fbff;
+      min-height: 100vh;
+    }
+
+    .book-follow-page .book-detail-shell {
+      width: min(1540px, calc(100% - 20px));
+      margin: 0 auto;
+      padding: 0 0 12px;
+      gap: 6px;
+    }
+
+    .book-follow-page .book-detail-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 6px;
+      min-height: 62px;
+      padding: 8px 18px;
+      margin: 0;
+      background: #ffffff;
+      border: 1px solid #d7e5f1;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(14, 53, 88, 0.05);
+      color: #0b3558;
+    }
+
+    .book-follow-page .book-hero-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .book-follow-page .app-back-arrow-button {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 12px;
+    }
+
+    .book-follow-page .book-form-title {
+      margin: 0;
+      padding: 0;
+      color: #0b3558;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .book-follow-page .book-card.compact-card {
+      background: #ffffff;
+      border: 1px solid #d7e5f1;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(14, 53, 88, 0.05);
+      padding: 10px 12px 12px;
+      overflow: hidden;
+    }
+
+    .book-follow-page .book-inner-menu {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      margin: 0;
+      background: #ffffff;
+      border: 1px solid #d7e5f1;
+      border-radius: 16px;
+      box-shadow: none;
+    }
+
+    .book-follow-page .book-inner-menu .tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 0 9px;
+      border-radius: 11px;
+      background: #ffffff;
+      border: 1px solid #cfe0ee;
+      color: #0b3558;
+      font-size: 11px;
+      font-weight: 800;
+      opacity: 1;
+      box-shadow: 0 3px 8px rgba(14, 53, 88, 0.04);
+    }
+
+    .book-follow-page .book-inner-menu .tab .menu-emoji {
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .book-follow-page .book-inner-menu .tab.active,
+    .book-follow-page .book-inner-menu .tab[aria-current="page"] {
+      background: #08385f;
+      border-color: #08385f;
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(8, 56, 95, 0.16);
+    }
+
+    .book-follow-page .book-top-summary-area {
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+
+    .book-follow-page .book-top-summary-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .book-follow-page .book-top-summary-card {
+      position: relative;
+      min-height: 58px;
+      padding: 9px 12px 8px;
+      border-radius: 15px;
+      background: #ffffff;
+      border: 1px solid #dfeaf3;
+      box-shadow: 0 4px 10px rgba(14, 53, 88, 0.035);
+      overflow: hidden;
+    }
+
+    .book-follow-page .book-top-summary-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 5px;
+      background: #22c55e;
+    }
+
+    .book-follow-page .book-top-summary-title {
+      margin: 0 0 6px;
+      color: #0b3558;
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+
+    .book-follow-page .book-top-summary-values,
+    .book-follow-page .book-top-summary-box {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .book-follow-page .book-top-summary-label {
+      color: #5c748a;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .book-follow-page .book-top-summary-number {
+      color: #071c33;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: .95;
+    }
+
+    .book-follow-page .book-follow-table-surface {
+      min-height: 260px;
+      margin-top: 8px;
+      border-radius: 16px;
+      border: 1px solid #e4edf5;
+      background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+      padding: 10px;
+    }
+
+    .book-follow-page .book-follow-table-wrap {
+      width: 100%;
+      overflow-x: hidden;
+      border-radius: 11px;
+      background: #fff;
+      border: 1px solid #dbe6ef;
+    }
+
+    .book-follow-page .book-follow-table {
+      width: 100%;
+      min-width: 0;
+      table-layout: fixed;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 11px;
+    }
+
+    .book-follow-page .book-follow-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      padding: 8px 8px;
+      color: #0b3558;
+      background: #eef4f8;
+      font-size: 10px;
+      font-weight: 900;
+      line-height: 1.15;
+      text-align: left;
+      white-space: normal;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+      border-bottom: 1px solid #d8e5ef;
+      border-right: 1px solid #e3edf5;
+    }
+
+    .book-follow-page .book-follow-table thead th:last-child {
+      border-right: 0;
+    }
+
+    .book-follow-page .book-follow-table tbody td {
+      padding: 7px 8px;
+      border-bottom: 1px solid #e7eef5;
+      color: #0b2239;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: #fff;
+      vertical-align: middle;
+    }
+
+    .book-follow-page .book-follow-table tbody tr:nth-child(even) td {
+      background: #fbfdff;
+    }
+
+    .book-follow-page .book-follow-table tbody tr:hover td {
+      background: #f5faff;
+    }
+
+    .book-follow-page .book-number-cell,
+    .book-follow-page .sno-col,
+    .book-follow-page .book-count-col,
+    .book-follow-page .page-col,
+    .book-follow-page .rate-col {
+      text-align: center;
+    }
+
+    .book-follow-page .sno-col { width: 5%; }
+    .book-follow-page .name-col { width: 18%; }
+    .book-follow-page .class-col { width: 8%; }
+    .book-follow-page .school-col { width: 20%; }
+    .book-follow-page .mentor-col { width: 12%; }
+    .book-follow-page .date-col { width: 11%; }
+    .book-follow-page .book-count-col { width: 8%; }
+    .book-follow-page .page-col { width: 8%; }
+    .book-follow-page .rate-col { width: 10%; }
+
+    .book-follow-page .book-name-text {
+      display: inline-block;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      vertical-align: bottom;
+      font-weight: 900;
+      color: #14532d;
+    }
+
+    .book-follow-page .book-name-button {
+      display: inline-flex;
+      max-width: 100%;
+      align-items: center;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .book-follow-page .book-name-button:hover .book-name-text,
+    .book-follow-page .book-name-button:focus-visible .book-name-text {
+      color: #0b6b3a;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .book-follow-page .book-rate-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 46px;
+      min-height: 22px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 10px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .book-follow-page .book-rate-pill.mid {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .book-follow-page .book-rate-pill.good {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .book-follow-page .book-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(7, 28, 51, 0.48);
+    }
+
+    .book-follow-page .book-modal-overlay[hidden] {
+      display: none;
+    }
+
+    .book-follow-page .book-modal-card {
+      width: min(960px, 100%);
+      max-height: min(720px, calc(100vh - 36px));
+      overflow: auto;
+      border-radius: 26px;
+      background: #ffffff;
+      border: 1px solid #d7e5f1;
+      box-shadow: 0 24px 70px rgba(7, 28, 51, 0.24);
+    }
+
+    .book-follow-page .book-modal-head {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: #ffffff;
+      border-bottom: 1px solid #e4edf5;
+    }
+
+    .book-follow-page .book-modal-title {
+      margin: 0;
+      color: #0b3558;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .book-follow-page .book-modal-close {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      border: 1px solid #d7e5f1;
+      border-radius: 17px;
+      background: #f8fbff;
+      color: #0b3558;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .book-follow-page .book-modal-body {
+      padding: 12px 16px 16px;
+    }
+
+    .book-follow-page .book-modal-form {
+      display: grid;
+      grid-template-columns: minmax(180px, 1.4fr) repeat(4, minmax(120px, 1fr)) auto;
+      gap: 9px;
+      align-items: end;
+      padding: 10px;
+      margin-bottom: 14px;
+      border-radius: 22px;
+      background: #f8fbff;
+      border: 1px solid #e0ebf4;
+    }
+
+    .book-follow-page .book-modal-field {
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .book-follow-page .book-modal-field label {
+      color: #516b82;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .book-follow-page .book-modal-field input {
+      width: 100%;
+      height: 31px;
+      padding: 0 11px;
+      border: 1px solid #cfe0ee;
+      border-radius: 18px;
+      background: #ffffff;
+      color: #0b2239;
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .book-follow-page .book-modal-field input:focus {
+      border-color: #0b6b3a;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.14);
+    }
+
+    .book-follow-page .book-modal-field input[readonly] {
+      background: #eef4f8;
+      color: #476176;
+    }
+
+    .book-follow-page .book-modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .book-follow-page .book-modal-add,
+    .book-follow-page .book-modal-save,
+    .book-follow-page .book-modal-update,
+    .book-follow-page .book-modal-delete {
+      min-height: 31px;
+      border: 0;
+      border-radius: 18px;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .book-follow-page .book-modal-add {
+      padding: 0 16px;
+      background: #166534;
+    }
+
+    .book-follow-page .book-modal-save {
+      padding: 0 14px;
+      background: #0f766e;
+    }
+
+    .book-follow-page .book-modal-update {
+      padding: 0 14px;
+      background: #1d4ed8;
+    }
+
+    .book-follow-page .book-modal-delete {
+      padding: 0 10px;
+      background: #b91c1c;
+    }
+
+    .book-follow-page .book-record-table-wrap {
+      overflow-x: auto;
+      border: 1px solid #dbe6ef;
+      border-radius: 20px;
+      background: #ffffff;
+    }
+
+    .book-follow-page .book-record-table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .book-follow-page .book-record-table th,
+    .book-follow-page .book-record-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #e7eef5;
+      border-right: 1px solid #edf3f8;
+      color: #0b2239;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .book-follow-page .book-record-table th {
+      background: #eef4f8;
+      color: #0b3558;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .book-follow-page .book-record-table th:last-child,
+    .book-follow-page .book-record-table td:last-child {
+      border-right: 0;
+      text-align: center;
+    }
+
+    .book-follow-page .book-record-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .book-follow-page .book-record-empty td {
+      padding: 18px 10px;
+      color: #64748b;
+      text-align: center !important;
+    }
+
+    .book-follow-page .empty-row td {
+      text-align: center;
+      color: #64748b;
+      padding: 20px 10px;
+      font-weight: 800;
+    }
+
+
+
+    /* Tablo yazı hizalama düzeltmesi: sadece Kitap Okuma sayfası */
+    .book-follow-page .book-follow-table thead th,
+    .book-follow-page .book-follow-table tbody td {
+      vertical-align: middle;
+      box-sizing: border-box;
+    }
+
+    .book-follow-page .book-follow-table thead th {
+      height: 34px;
+      padding-top: 6px;
+      padding-bottom: 6px;
+      line-height: 1.05;
+    }
+
+    .book-follow-page .book-follow-table tbody tr {
+      height: 36px;
+    }
+
+    .book-follow-page .book-follow-table tbody td {
+      height: 36px;
+      padding-top: 6px;
+      padding-bottom: 6px;
+      line-height: 1.1;
+    }
+
+    .book-follow-page .book-follow-table .sno-col,
+    .book-follow-page .book-follow-table .class-col,
+    .book-follow-page .book-follow-table .date-col,
+    .book-follow-page .book-follow-table .book-count-col,
+    .book-follow-page .book-follow-table .page-col,
+    .book-follow-page .book-follow-table .rate-col {
+      text-align: center;
+    }
+
+    .book-follow-page .book-follow-table .name-col,
+    .book-follow-page .book-follow-table .school-col,
+    .book-follow-page .book-follow-table .mentor-col {
+      text-align: left;
+    }
+
+    .book-follow-page .book-name-text {
+      vertical-align: middle;
+      line-height: 1.1;
+    }
+
+    .book-follow-page .book-rate-pill {
+      vertical-align: middle;
+    }
+
+    @media (max-width: 1100px) {
+      .book-follow-page .book-top-summary-row {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .book-follow-page .book-top-summary-card {
+        padding-right: 8px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .book-follow-page .book-detail-shell {
+        width: min(100% - 12px, 1540px);
+      }
+      .book-follow-page .book-card.compact-card {
+        padding: 8px;
+      }
+      .book-follow-page .book-top-summary-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .book-follow-page .book-follow-table-wrap {
+        overflow-x: auto;
+      }
+      .book-follow-page .book-follow-table {
+        min-width: 900px;
+      }
+      .book-follow-page .book-modal-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .book-follow-page .book-modal-add {
+        grid-column: 1 / -1;
+      }
+    }
+  
+    /* Sadece tablo başlık yazılarını ortalar */
+    .book-follow-page .book-follow-table thead th {
+      text-align: center !important;
+      vertical-align: middle !important;
+    }
+
+  
+    /* Kitap Okuma sayfasında yazıları site geneliyle aynı font/kalınlık standardına getirir */
+    .book-follow-page {
+      font-family: Arial, Helvetica, sans-serif !important;
+    }
+
+    .book-follow-page .book-form-title {
+      font-weight: 850 !important;
+    }
+
+    .book-follow-page .book-inner-menu .tab,
+    .book-follow-page .book-top-summary-title,
+    .book-follow-page .book-follow-table thead th,
+    .book-follow-page .book-record-table th,
+    .book-follow-page .book-modal-title,
+    .book-follow-page .book-modal-field label,
+    .book-follow-page .book-modal-add,
+    .book-follow-page .book-modal-save,
+    .book-follow-page .book-modal-update,
+    .book-follow-page .book-modal-delete,
+    .book-follow-page .book-rate-pill {
+      font-weight: 800 !important;
+    }
+
+    .book-follow-page .book-top-summary-label,
+    .book-follow-page .book-follow-table tbody td,
+    .book-follow-page .book-record-table td,
+    .book-follow-page .book-number-cell,
+    .book-follow-page .book-modal-field input {
+      font-weight: 700 !important;
+    }
+
+    .book-follow-page .book-top-summary-number,
+    .book-follow-page .book-name-text {
+      font-weight: 850 !important;
+    }
+
+    /* Modal konum düzeltmesi: sol sabit menünün altına girmesin */
+    .book-follow-page.has-fixed-menu .book-modal-overlay {
+      left: calc(var(--menu-w, 238px) + var(--page-gap, 16px) + 10px);
+      right: 12px;
+      width: auto;
+      padding: 18px;
+      box-sizing: border-box;
+    }
+
+    .book-follow-page.has-fixed-menu .book-modal-card {
+      width: min(960px, 100%);
+      margin: 0 auto;
+    }
+
+    @media (max-width: 980px) {
+      .book-follow-page.has-fixed-menu .book-modal-overlay {
+        left: 0;
+        right: 0;
+        padding: 12px;
+      }
+    }
+
+  </style>
+</head>
+<body class="admin-body compact-page book-page book-follow-page">
+  <main class="detail-shell book-detail-shell">
+    <section class="detail-hero small-hero book-detail-hero">
+      <div class="book-hero-main">
+        <button class="app-back-arrow-button" type="button" aria-label="Bir önceki sayfaya dön" data-app-back data-back-fallback="admin.html"><span aria-hidden="true">↩</span></button>
+        <h1 class="book-form-title"><span>Kitap Okuma Takip Formu</span></h1>
+      </div>
+    </section>
+
+    <section class="book-card compact-card">
+      <nav class="tabs compact-tabs status-tabs book-inner-menu" aria-label="Kitap okuma iç menüsü">
+        <button class="tab" type="button" disabled data-tab="rapor"><span class="menu-emoji" aria-hidden="true">📄</span><span>Talebe Rapor</span></button>
+        <button class="tab" type="button" disabled data-tab="eokul"><span class="menu-emoji" aria-hidden="true">🏫</span><span>E-Okul</span></button>
+        <button class="tab" type="button" disabled data-tab="test"><span class="menu-emoji" aria-hidden="true">🧪</span><span>Test</span></button>
+        <button class="tab" type="button" disabled data-tab="deneme"><span class="menu-emoji" aria-hidden="true">📝</span><span>Deneme</span></button>
+        <button class="tab active" type="button" disabled data-tab="kitap" aria-current="page"><span class="menu-emoji" aria-hidden="true">📚</span><span>Kitap</span></button>
+        <button class="tab" type="button" disabled data-tab="rehberlik"><span class="menu-emoji" aria-hidden="true">💬</span><span>Rehberlik</span></button>
+        <button class="tab" type="button" disabled data-tab="keyfiyet"><span class="menu-emoji" aria-hidden="true">🏠</span><span>Keyfiyet</span></button>
+      </nav>
+
+      <div class="book-top-summary-area" aria-label="Kitap okuma özeti">
+        <div class="book-top-summary-row">
+          <article class="book-top-summary-card is-student">
+            <h3 class="book-top-summary-title">Talebe</h3>
+            <div class="book-top-summary-values">
+              <div class="book-top-summary-box"><span class="book-top-summary-label">Toplam</span><strong class="book-top-summary-number" id="bookTotalStudents">0</strong></div>
+            </div>
+          </article>
+          <article class="book-top-summary-card is-book">
+            <h3 class="book-top-summary-title">Okunan Kitap</h3>
+            <div class="book-top-summary-values">
+              <div class="book-top-summary-box"><span class="book-top-summary-label">Kitap</span><strong class="book-top-summary-number" id="bookTotalBooks">0</strong></div>
+            </div>
+          </article>
+          <article class="book-top-summary-card is-target">
+            <h3 class="book-top-summary-title">Yıllık Hedef</h3>
+            <div class="book-top-summary-values">
+              <div class="book-top-summary-box"><span class="book-top-summary-label">Kitap</span><strong class="book-top-summary-number">24</strong></div>
+            </div>
+          </article>
+          <article class="book-top-summary-card is-page">
+            <h3 class="book-top-summary-title">Sayfa</h3>
+            <div class="book-top-summary-values">
+              <div class="book-top-summary-box"><span class="book-top-summary-label">Toplam</span><strong class="book-top-summary-number" id="bookTotalPages">0</strong></div>
+            </div>
+          </article>
+          <article class="book-top-summary-card is-rate">
+            <h3 class="book-top-summary-title">Okuma Oranı</h3>
+            <div class="book-top-summary-values">
+              <div class="book-top-summary-box"><span class="book-top-summary-label">Ortalama</span><strong class="book-top-summary-number" id="bookAverageRate">%0</strong></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="book-empty-surface book-follow-table-surface">
+        <div class="book-follow-table-wrap" id="kitapTableWrap">
+          <table class="book-follow-table">
+            <thead>
+              <tr>
+                <th class="sno-col">S.No</th>
+                <th class="name-col">Adı Soyadı</th>
+                <th class="class-col">Sınıfı</th>
+                <th class="school-col">Okulu</th>
+                <th class="mentor-col">Etüt Mesulü</th>
+                <th class="date-col">Okuma Tarihi</th>
+                <th class="book-count-col">Kitap Sayısı</th>
+                <th class="page-col">Sayfa Sayısı</th>
+                <th class="rate-col">Okuma Oranı</th>
+              </tr>
+            </thead>
+            <tbody id="kitapTableBody">
+              <tr class="empty-row">
+                <td colspan="9">Kayıt eklenecek.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="book-modal-overlay" id="bookModalOverlay" hidden>
+        <div class="book-modal-card" role="dialog" aria-modal="true" aria-labelledby="bookModalTitle">
+          <div class="book-modal-head">
+            <h2 class="book-modal-title" id="bookModalTitle">Kitap Kayıtları</h2>
+            <div class="book-modal-actions">
+              <button class="book-modal-save" type="button" id="bookModalSave">Kaydet</button>
+              <button class="book-modal-update" type="button" id="bookModalUpdate">Güncelle</button>
+              <button class="book-modal-close" type="button" id="bookModalClose" aria-label="Kapat">×</button>
+            </div>
+          </div>
+          <div class="book-modal-body">
+            <form class="book-modal-form" id="bookRecordForm" autocomplete="off">
+              <div class="book-modal-field">
+                <label for="bookRecordName">Kitap Adı</label>
+                <input type="text" id="bookRecordName" placeholder="Kitap adı" required />
+              </div>
+              <div class="book-modal-field">
+                <label for="bookRecordPageCount">Sayfa Adedi</label>
+                <input type="number" id="bookRecordPageCount" min="1" step="1" placeholder="0" required />
+              </div>
+              <div class="book-modal-field">
+                <label for="bookRecordStartDate">Başlama Tarihi</label>
+                <input type="date" id="bookRecordStartDate" required />
+              </div>
+              <div class="book-modal-field">
+                <label for="bookRecordEndDate">Bitirme Tarihi</label>
+                <input type="date" id="bookRecordEndDate" required />
+              </div>
+              <div class="book-modal-field">
+                <label for="bookRecordDayCount">Gün Sayısı</label>
+                <input type="number" id="bookRecordDayCount" min="1" step="1" readonly placeholder="0" />
+              </div>
+              <button class="book-modal-add" type="submit" title="Kitap kaydını ekle">Ekle</button>
+            </form>
+
+            <div class="book-record-table-wrap">
+              <table class="book-record-table">
+                <thead>
+                  <tr>
+                    <th>Kitap Adı</th>
+                    <th>Sayfa Adedi</th>
+                    <th>Başlama Tarihi</th>
+                    <th>Bitirme Tarihi</th>
+                    <th>Gün Sayısı</th>
+                    <th>İşlem</th>
+                  </tr>
+                </thead>
+                <tbody id="bookRecordTableBody">
+                  <tr class="book-record-empty">
+                    <td colspan="6">Henüz kitap kaydı yok.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="storage-safe.js"></script>
+  <script src="kitap.js"></script>
+  <script src="common-ui.js"></script>
+</body>
+</html>

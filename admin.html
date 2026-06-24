@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Şehitler Proje Yurdu - Talebe Takip Paneli</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mobile-responsive.css" />
+  <link rel="stylesheet" href="color-refresh.css" />
+</head>
+<body class="admin-body admin-home-body">
+  <main class="admin-shell">
+    <section class="hero-card">
+      <div class="hero-brand">
+        <img class="hero-logo" src="assets/logo-lacivert.png" alt="Turgutlu Şehitler Ortaokul Erkek Öğrenci Yurdu" />
+        <div class="hero-copy">
+          <p class="hero-label">TALEBE TAKİP PANELİ</p>
+          <h1>Şehitler Proje Yurdu</h1>
+          <p class="hero-text">Değerlerinize Değer Katıyoruz</p>
+        </div>
+      </div>
+          <div class="hero-actions admin-home-three-buttons">
+        <button class="action-button home-shortcut" id="logoutBtn" type="button"><img class="button-png-icon" src="assets/icon-cikis.png" alt="" aria-hidden="true" /><span class="action-label">Çıkış</span></button>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card stat-symbol-card"><div class="stat-mini-icon">👨‍🎓</div><div><span>Toplam Talebe</span><strong id="totalStudents">0</strong></div></article>
+      <article class="stat-card stat-symbol-card"><div class="stat-mini-icon">📘</div><div><span>1. Dönem Ort.</span><strong id="firstAverage">0</strong></div></article>
+      <article class="stat-card stat-symbol-card"><div class="stat-mini-icon">📗</div><div><span>2. Dönem Ort.</span><strong id="secondAverage">0</strong></div></article>
+      <article class="stat-card stat-symbol-card"><div class="stat-mini-icon">📊</div><div><span>Yıl Sonu Ort.</span><strong id="yearAverage">0</strong></div></article>
+      <article class="stat-card warning-stat risk-summary-card stat-symbol-card"><div class="stat-mini-icon">⚠️</div><div><span>Kurum Zayiat Oranı</span><strong id="riskAverage">Veri Yok</strong><em id="riskAverageNote">Veri bekleniyor</em></div></article>
+      <article class="stat-card warning-stat stat-symbol-card highest-risk-card" id="highestRiskCard"><div class="stat-mini-icon" id="highestRiskIcon">⚪</div><div><span id="highestRiskTitle">Talebe Risk Oranı</span><strong id="highestRiskValue">Risk Yok</strong><em id="highestRiskNote"></em></div></article>
+    </section>
+
+    <section class="list-card">
+      <div class="list-top">
+        <div>
+          <h2>Talebe Listesi</h2>
+          <p class="result-count" id="resultCount">0 talebe listeleniyor</p>
+        </div>
+
+        <div class="filters">
+          <label class="search-field" aria-label="Talebe ara">
+
+            <input id="searchInput" type="text" placeholder="İsim, sınıf veya mesul ara..." />
+          </label>
+          <label class="filter-field">
+            <small>Sınıf</small>
+            <select id="classFilter"><option value="">Sınıf Seçiniz</option></select>
+          </label>
+          <label class="filter-field">
+            <small>Mesul</small>
+            <select id="mentorFilter"><option value="">Tüm mesuller</option></select>
+          </label>
+        </div>
+      </div>
+
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-symbols">➕ 👨‍🎓 📋</div>
+        <h3>Lütfen talebe ekleyiniz</h3>
+      </div>
+<div class="table-wrap" id="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>S.No</th>
+              <th>Adı Soyadı</th>
+              <th>Sınıfı</th>
+              <th>Etüt Mesulü</th>
+              <th>1. Dönem</th>
+              <th>2. Dönem</th>
+              <th>Yıl Sonu</th>
+              <th>Belge Durumu</th>
+              <th>Kurum Zayiat Oranı</th>
+            </tr>
+          </thead>
+          <tbody id="studentTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="detail-drawer hidden" id="detailDrawer">
+    <div class="detail-card">
+      <button class="close-button" id="closeDetailBtn" type="button">×</button>
+
+    </div>
+  </div>
+
+  <div class="student-add-modal hidden" id="studentDeleteModal" aria-hidden="true">
+    <div class="student-add-modal-backdrop" id="studentDeleteModalBackdrop"></div>
+
+    <section class="student-add-modal-card student-delete-modal-card" role="dialog" aria-modal="true" aria-labelledby="studentDeleteModalTitle">
+      <div class="student-add-modal-head">
+        <div>
+          <h2 id="studentDeleteModalTitle">Talebe Silme Menüsü</h2>
+          <p>Ayrılan talebeyi seçip ayrılış bilgisini kaydediniz.</p>
+        </div>
+        <button class="student-add-modal-close" id="closeStudentDeleteModalBtn" type="button" aria-label="Kapat">×</button>
+      </div>
+
+      <form class="student-add-mini-form student-delete-mini-form" id="studentDeleteMiniForm" autocomplete="off">
+        <div class="student-add-form-grid student-delete-form-grid">
+          <label>
+            <span>Ayrılma Tarihi <em>*</em></span>
+            <input id="deleteExitDate" type="date" required />
+          </label>
+
+          <label>
+            <span>Talebe Adı <em>*</em></span>
+            <select id="deleteExitStudent" required>
+              <option value="">Talebe seçiniz</option>
+            </select>
+          </label>
+
+          <label class="student-add-note student-delete-full">
+            <span>Ayrılma Nedeni</span>
+            <textarea id="deleteExitReason" placeholder="Ayrılma nedenini yazınız"></textarea>
+          </label>
+
+          <label class="student-add-note student-delete-full">
+            <span>Personel Görüşü</span>
+            <textarea id="deleteStaffOpinion" placeholder="Personel görüşünü yazınız"></textarea>
+          </label>
+        </div>
+
+        <div id="deleteExitWarning" class="form-inline-warning" aria-live="polite"></div>
+
+        <div class="student-add-modal-actions student-delete-modal-actions">
+          <button class="student-add-cancel" id="clearStudentDeleteModalBtn" type="button">Temizle</button>
+          <button class="student-add-save" type="submit">Kaydet</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script src="storage-safe.js"></script>
+  <script src="admin.js"></script>
+  <script src="common-ui.js"></script>
+
+  <div class="student-add-modal hidden" id="studentAddModal" aria-hidden="true">
+    <div class="student-add-modal-backdrop" id="studentAddModalBackdrop"></div>
+
+    <section class="student-add-modal-card" role="dialog" aria-modal="true" aria-labelledby="studentAddModalTitle">
+      <div class="student-add-modal-head">
+        <div>
+          <h2 id="studentAddModalTitle">Talebe Ekle</h2>
+          <p>Yeni talebe kaydını bu pencereden oluşturunuz.</p>
+        </div>
+        <button class="student-add-modal-close" id="closeStudentAddModalBtn" type="button" aria-label="Kapat">×</button>
+      </div>
+
+      <form class="student-add-mini-form" id="studentAddMiniForm" autocomplete="off">
+        <div class="student-add-form-grid">
+          <label>
+            <span>Talebe Kayıt Tarihi <em>*</em></span>
+            <input id="modalRegistrationDate" type="date" required />
+          </label>
+
+          <label>
+            <span>T.C. <em>*</em></span>
+            <input id="modalTc" type="text" inputmode="numeric" maxlength="11" required placeholder="11 Haneli T.C." />
+          </label>
+
+          <label>
+            <span>Talebe Adı Soyadı <em>*</em></span>
+            <input id="modalStudentName" type="text" required placeholder="Adı Soyadı" />
+          </label>
+
+          <label>
+            <span>Sınıfı <em>*</em></span>
+            <select id="modalClassName" required>
+              <option value="">Seçiniz</option>
+              <option value="5. Sınıf">5. Sınıf</option>
+              <option value="6. Sınıf">6. Sınıf</option>
+              <option value="7. Sınıf">7. Sınıf</option>
+              <option value="8. Sınıf">8. Sınıf</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Şubesi <em>*</em></span>
+            <select id="modalBranch" required>
+              <option value="">Seçiniz</option>
+              <option value="A Şubesi">A Şubesi</option>
+              <option value="B Şubesi">B Şubesi</option>
+              <option value="C Şubesi">C Şubesi</option>
+              <option value="Ç Şubesi">Ç Şubesi</option>
+              <option value="D Şubesi">D Şubesi</option>
+              <option value="E Şubesi">E Şubesi</option>
+              <option value="F Şubesi">F Şubesi</option>
+              <option value="G Şubesi">G Şubesi</option>
+              <option value="Ğ Şubesi">Ğ Şubesi</option>
+              <option value="H Şubesi">H Şubesi</option>
+              <option value="I Şubesi">I Şubesi</option>
+              <option value="İ Şubesi">İ Şubesi</option>
+              <option value="J Şubesi">J Şubesi</option>
+              <option value="K Şubesi">K Şubesi</option>
+              <option value="L Şubesi">L Şubesi</option>
+              <option value="M Şubesi">M Şubesi</option>
+              <option value="N Şubesi">N Şubesi</option>
+              <option value="O Şubesi">O Şubesi</option>
+              <option value="Ö Şubesi">Ö Şubesi</option>
+              <option value="P Şubesi">P Şubesi</option>
+              <option value="R Şubesi">R Şubesi</option>
+              <option value="S Şubesi">S Şubesi</option>
+              <option value="Ş Şubesi">Ş Şubesi</option>
+              <option value="T Şubesi">T Şubesi</option>
+              <option value="U Şubesi">U Şubesi</option>
+              <option value="Ü Şubesi">Ü Şubesi</option>
+              <option value="V Şubesi">V Şubesi</option>
+              <option value="Y Şubesi">Y Şubesi</option>
+              <option value="Z Şubesi">Z Şubesi</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Okul Adı <em>*</em></span>
+            <input id="modalSchoolType" type="text" required placeholder="Okul adı" />
+          </label>
+
+          <label>
+            <span>Etüt Mesulü <em>*</em></span>
+            <input id="modalMentor" type="text" required placeholder="Adı Soyadı" />
+          </label>
+
+          <label>
+            <span>Baba Adı Soyadı <em>*</em></span>
+            <input id="modalFatherName" type="text" required placeholder="Adı Soyadı" />
+          </label>
+
+          <label>
+            <span>Baba İletişim <em>*</em></span>
+            <input id="modalFatherPhone" type="text" inputmode="numeric" maxlength="12" required placeholder="05XXXXXXXXX" />
+          </label>
+
+          <label>
+            <span>Anne Adı Soyadı <em>*</em></span>
+            <input id="modalMotherName" type="text" required placeholder="Adı Soyadı" />
+          </label>
+
+          <label>
+            <span>Anne İletişim <em>*</em></span>
+            <input id="modalMotherPhone" type="text" inputmode="numeric" maxlength="12" required placeholder="05XXXXXXXXX" />
+          </label>
+
+          <label>
+            <span>Anne Baba Durumu <em>*</em></span>
+            <select id="modalParentStatus" required>
+              <option value="">Seçiniz</option>
+              <option value="Anne Baba Beraber">Anne Baba Beraber</option>
+              <option value="Anne Baba Ayrı">Anne Baba Ayrı</option>
+              <option value="Anne Vefat">Anne Vefat</option>
+              <option value="Baba Vefat">Baba Vefat</option>
+              <option value="Anne Baba Vefat">Anne Baba Vefat</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Kardeş Sayısı <em>*</em></span>
+            <input id="modalSiblingCount" type="number" min="0" step="1" required />
+          </label>
+
+          <label>
+            <span>Geçirdiği Rahatsızlık Var Mı? <em>*</em></span>
+            <select id="modalIllnessStatus" required>
+              <option value="">Seçiniz</option>
+              <option value="Yok">Yok</option>
+              <option value="Var">Var</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Sürekli Kullandığı İlaç Var Mı? <em>*</em></span>
+            <select id="modalMedicineStatus" required>
+              <option value="">Seçiniz</option>
+              <option value="Yok">Kullandığı İlaç Yok</option>
+              <option value="Var">Kullandığı İlaç Var</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="student-add-note">
+          <span>Not</span>
+          <textarea id="modalPrivateNote" placeholder="İsteğe bağlı not"></textarea>
+        </label>
+
+        <div class="student-add-modal-actions">
+          <button class="student-add-cancel" id="cancelStudentAddModalBtn" type="button">Vazgeç</button>
+          <button class="student-add-save" type="submit">Kaydet</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+</body>
+</html>

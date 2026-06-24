@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Şehitler Proje Yurdu - Deneme Takip</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mobile-responsive.css" />
+  <link rel="stylesheet" href="color-refresh.css" />
+
+  <style>
+    .deneme-student-list-card {
+      padding: 12px;
+      border: 1px solid #cfe3f2;
+      border-radius: 18px;
+      background: rgba(255,255,255,.86);
+      box-shadow: 0 14px 28px rgba(4, 42, 72, .06);
+    }
+
+    .deneme-student-list-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .deneme-student-list-head h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      color: #062b49;
+    }
+
+    .deneme-student-list-head p {
+      margin: 4px 0 0;
+      color: #405773;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .deneme-student-count-badge {
+      padding: 8px 14px;
+      border: 1px solid #cde1ef;
+      border-radius: 999px;
+      background: #f8fcff;
+      color: #0a4d78;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .deneme-list-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin: 0 0 8px;
+    }
+
+    .deneme-list-stat-card,
+    .deneme-list-average-card {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 5px 7px;
+      border: 1px solid #cfe3f2;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #062b49;
+      overflow: hidden;
+    }
+
+    .deneme-list-stat-card > div:not(.deneme-list-stat-icon),
+    .deneme-list-average-card > div:not(.deneme-list-average-icon) {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .deneme-list-stat-card.success {
+      background: #f4fff8;
+      border-color: #bfe9cf;
+    }
+
+    .deneme-list-stat-card.danger {
+      background: #fff7f8;
+      border-color: #f0c9d0;
+    }
+
+    .deneme-list-stat-card.info {
+      background: #f4fbff;
+      border-color: #c7e5f5;
+    }
+
+    .deneme-list-stat-card.warning {
+      background: #fffaf0;
+      border-color: #efd9a8;
+    }
+
+    .deneme-list-stat-icon,
+    .deneme-list-average-icon {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      border-radius: 9px;
+      background: rgba(255,255,255,.72);
+      box-shadow: inset 0 0 0 1px rgba(7, 57, 95, .08);
+      font-size: 12px;
+    }
+
+    .deneme-list-stat-card span,
+    .deneme-list-average-card span {
+      display: block;
+      font-size: 9px;
+      font-weight: 900;
+      color: #07517d;
+      line-height: 1.05;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .deneme-list-stat-card strong,
+    .deneme-list-average-card strong {
+      display: block;
+      margin-top: 1px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #062b49;
+      line-height: 1.08;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .deneme-list-stat-card small,
+    .deneme-list-average-card small {
+      display: block;
+      margin-top: 1px;
+      font-size: 8px;
+      font-weight: 800;
+      color: #405773;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .deneme-list-average-section {
+      margin: 0 0 8px;
+      padding: 7px;
+      border: 1px solid #cfe3f2;
+      border-radius: 14px;
+      background: #f8fcff;
+    }
+
+    .deneme-list-average-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      color: #062b49;
+    }
+
+    .deneme-list-average-head h3 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .deneme-list-average-head small {
+      font-size: 10px;
+      font-weight: 800;
+      color: #405773;
+    }
+
+    .deneme-list-average-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .deneme-list-average-card {
+      min-height: 40px;
+      padding: 5px 7px;
+      background: #ffffff;
+    }
+
+    @media (max-width: 1100px) {
+      .deneme-list-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .deneme-list-average-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .deneme-list-stat-grid,
+      .deneme-list-average-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .deneme-student-list-table-wrap {
+      overflow-x: auto;
+      border: 1px solid #cfe3f2;
+      border-radius: 16px;
+      background: #fff;
+    }
+
+    .deneme-student-list-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+      font-size: 13px;
+      color: #0b2f4d;
+    }
+
+    .deneme-student-list-table th,
+    .deneme-student-list-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #dcebf6;
+      text-align: left;
+      white-space: nowrap;
+      line-height: 1.15;
+    }
+
+    .deneme-student-list-table th {
+      background: #eef7fd;
+      color: #07395f;
+      font-weight: 900;
+    }
+
+    .deneme-student-list-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .deneme-student-list-table tbody tr {
+      cursor: pointer;
+      transition: background-color .15s ease;
+    }
+
+    .deneme-student-list-table tbody tr:hover {
+      background: #eef9ff;
+    }
+
+    .deneme-student-list-table th:nth-child(n/**/+4),
+    .deneme-student-list-table td:nth-child(n/**/+4) {
+      text-align: center;
+    }
+
+    .deneme-student-list-table th:nth-child(2),
+    .deneme-student-list-table td:nth-child(2),
+    .deneme-student-list-table th:nth-child(3),
+    .deneme-student-list-table td:nth-child(3) {
+      text-align: left;
+    }
+
+    .deneme-open-name-button {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      color: #062b49;
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .deneme-open-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 86px;
+      padding: 6px 12px;
+      border: 1px solid #b9d8ed;
+      border-radius: 999px;
+      background: #f8fcff;
+      color: #07517d;
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    .deneme-empty-list-note {
+      padding: 22px;
+      text-align: center;
+      color: #405773;
+      font-weight: 800;
+    }
+
+    .deneme-detail-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 34px 52px;
+      background: rgba(12, 32, 48, .36);
+      backdrop-filter: blur(7px);
+    }
+
+    .deneme-detail-modal[hidden] {
+      display: none !important;
+    }
+
+    body.deneme-modal-open {
+      overflow: hidden;
+    }
+
+    .deneme-detail-panel {
+      width: min(1240px, calc(100vw - 84px));
+      max-height: calc(100vh - 76px);
+      overflow: auto;
+      border: 1px solid #cfe3f2;
+      border-radius: 24px;
+      background: #ffffff;
+      box-shadow: 0 28px 70px rgba(6, 38, 65, .24);
+    }
+
+    .deneme-detail-modal-head {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      border-bottom: 1px solid #d9ebf6;
+      background: rgba(255,255,255,.96);
+      color: #062b49;
+    }
+
+    .deneme-detail-modal-head h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      color: #062b49;
+    }
+
+    .deneme-detail-modal-head p {
+      margin: 5px 0 0;
+      font-size: 13px;
+      font-weight: 800;
+      color: #405773;
+    }
+
+    .deneme-detail-close {
+      width: 42px;
+      height: 42px;
+      border: 1px solid #cfe3f2;
+      border-radius: 15px;
+      background: #f8fcff;
+      color: #07395f;
+      font-size: 24px;
+      line-height: 1;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .deneme-detail-close:hover,
+    .deneme-detail-close:focus-visible {
+      background: #eef8ff;
+      outline: none;
+    }
+
+    .deneme-detail-modal-body {
+      padding: 16px 18px 18px;
+    }
+
+    .deneme-detail-modal-body > .tabs {
+      margin-bottom: 12px;
+    }
+
+    .deneme-detail-modal-body .trial-title-block {
+      margin-top: 0;
+    }
+
+    @media (max-width: 760px) {
+      .deneme-detail-modal {
+        padding: 18px 12px;
+      }
+
+      .deneme-detail-panel {
+        width: 100%;
+        max-height: calc(100vh - 36px);
+      }
+    }
+  </style>
+</head>
+<body class="admin-body compact-page trial-page">
+  <main class="detail-shell">
+    <section class="detail-hero small-hero">
+      <div>
+        <button class="app-back-arrow-button" type="button" aria-label="Bir önceki sayfaya dön" data-app-back data-back-fallback="admin.html"><span aria-hidden="true">↩</span></button>
+        <h1 id="studentTitle">Talebe</h1>
+        <p id="studentSubTitle">Sınıf Bilgisi</p>
+      </div>
+    </section>
+
+    <section class="trial-card compact-card">
+      <nav class="tabs compact-tabs status-tabs">
+        <button class="tab" type="button" disabled>Talebe Rapor</button>
+        <button class="tab" type="button" disabled>E-Okul</button>
+        <button class="tab" type="button" disabled>Test</button>
+        <button class="tab active" type="button" disabled>Deneme</button>
+        <button class="tab" type="button" disabled>Kitap</button>
+        <button class="tab" type="button" disabled>Rehberlik</button>
+        <button class="tab" type="button" disabled>Keyfiyet</button>
+        <button class="tab extra-tab" type="button" disabled><span class="tab-icon accounting" aria-hidden="true"></span><span class="tab-label">Muhasebe</span></button>
+        <button class="tab extra-tab" type="button" disabled><span class="tab-icon receipt" aria-hidden="true"></span><span class="tab-label">Zayiat Bilgisi</span></button>
+        <button class="tab extra-tab" type="button" disabled><span class="tab-icon settings" aria-hidden="true"></span><span class="tab-label">Moderatör</span></button>
+      </nav>
+
+      <div class="trial-title-block deneme-modern-title">
+        <div class="deneme-title-row">
+          <div>
+            <h2>Deneme Takip Formu</h2>
+            <p>Netleri girip kaydet.</p>
+          </div>
+          <button class="row-add-button trial-top-add deneme-add-main" id="trialTopAddRowBtn" type="button" data-add-trial-row>Net Hesapla</button>
+        </div>
+      </div>
+
+      <div class="trial-table-wrap">
+        <table class="trial-table">
+          <thead>
+            <tr>
+              <th>İşlem</th>
+              <th>Tarih</th>
+              <th>Deneme Adı</th>
+              <th data-trial-subject-head="turkish"><span class="trial-head-label">Türkçe</span><span class="trial-head-value">0</span></th>
+              <th data-trial-subject-head="social"><span class="trial-head-label">Sosyal</span><span class="trial-head-value">0</span></th>
+              <th data-trial-subject-head="religion"><span class="trial-head-label">Din Kültürü</span><span class="trial-head-value">0</span></th>
+              <th data-trial-subject-head="language"><span class="trial-head-label">Yabancı Dil</span><span class="trial-head-value">0</span></th>
+              <th data-trial-subject-head="math"><span class="trial-head-label">Matematik</span><span class="trial-head-value">0</span></th>
+              <th data-trial-subject-head="science"><span class="trial-head-label">Fen Bilimleri</span><span class="trial-head-value">0</span></th>
+              <th data-trial-total-net-head="true"><span class="trial-head-label">Toplam Net</span><span class="trial-head-value">0</span></th>
+              <th data-trial-score-head="true"><span class="trial-head-label">Puan</span><span class="trial-head-value">0,00</span></th>
+            </tr>
+          </thead>
+          <tbody id="trialBody"></tbody>
+        </table>
+      </div>
+
+      <section class="trial-summary-grid">
+        <article class="trial-summary-card">
+          <div class="trial-summary-icon">↗</div>
+          <div>
+            <span>Ortalama Net</span>
+            <strong id="averageNet">0</strong>
+            <small>Tüm Denemelerin Ortalama Neti</small>
+          </div>
+        </article>
+
+        <article class="trial-summary-card">
+          <div class="trial-summary-icon">🏅</div>
+          <div>
+            <span>Ortalama Puan</span>
+            <strong id="averageScore">0 / 500</strong>
+            <small>Tüm Denemelerin Ortalama Puanı</small>
+          </div>
+        </article>
+
+        <article class="trial-summary-card danger-card">
+          <div class="trial-summary-icon">↘</div>
+          <div>
+            <span>En Düşük Ders</span>
+            <strong id="lowestSubject">-</strong>
+            <small id="lowestSubjectInfo">Ortalama 0 Net</small>
+          </div>
+        </article>
+
+        <article class="trial-summary-card">
+          <div class="trial-summary-icon">↗</div>
+          <div>
+            <span>En Yüksek Ders</span>
+            <strong id="highestSubject">-</strong>
+            <small id="highestSubjectInfo">Ortalama 0 Net</small>
+          </div>
+        </article>
+
+        <article class="trial-summary-card">
+          <div class="trial-summary-icon">🏆</div>
+          <div>
+            <span>En İyi Deneme</span>
+            <strong id="bestTrial">-</strong>
+            <small id="bestTrialInfo">0 / 500</small>
+          </div>
+        </article>
+      </section>
+
+      <div class="trial-actions">
+        <button class="clear-button" id="clearTrialBtn" type="button">Temizle</button>
+        <button class="report-trial-button" id="reportButton" type="button">📄 Rapor</button>
+        <button class="save-button" id="saveTrialBtn" type="button">Kaydet</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="net-calc-modal hidden" id="netCalcModal" aria-hidden="true">
+    <div class="net-calc-panel" role="dialog" aria-modal="true" aria-labelledby="netCalcTitle">
+      <div class="net-calc-head">
+        <div>
+          <h3 id="netCalcTitle">Net Hesaplama</h3>
+          <p>Doğru ve yanlış sayılarını gir; netler otomatik hesaplansın.</p>
+          <small id="netCalcStudentNote" class="net-calc-student-note">Seçili talebe için net hesaplanıyor.</small>
+        </div>
+        <button class="net-calc-close" id="netCalcCloseBtn" type="button" aria-label="Net hesaplama penceresini kapat">×</button>
+      </div>
+
+      <div class="net-calc-table-wrap">
+        <table class="net-calc-table">
+          <thead>
+            <tr>
+              <th>Ders</th>
+              <th>Doğru</th>
+              <th>Yanlış</th>
+              <th>Net</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-net-row="turkish">
+              <td>Türkçe</td>
+              <td><input type="number" min="0" max="40" inputmode="numeric" data-net-correct="turkish" value="0"></td>
+              <td><input type="number" min="0" max="40" inputmode="numeric" data-net-wrong="turkish" value="0"></td>
+              <td><strong data-net-result="turkish">0,00</strong></td>
+            </tr>
+            <tr data-net-row="math">
+              <td>Matematik</td>
+              <td><input type="number" min="0" max="40" inputmode="numeric" data-net-correct="math" value="0"></td>
+              <td><input type="number" min="0" max="40" inputmode="numeric" data-net-wrong="math" value="0"></td>
+              <td><strong data-net-result="math">0,00</strong></td>
+            </tr>
+            <tr data-net-row="science">
+              <td>Fen</td>
+              <td><input type="number" min="0" max="40" inputmode="numeric" data-net-correct="science" value="0"></td>
+              <td><input type="number" min="0" max="40" inputmode="numeric" data-net-wrong="science" value="0"></td>
+              <td><strong data-net-result="science">0,00</strong></td>
+            </tr>
+            <tr data-net-row="social">
+              <td>Sosyal / İnkılap</td>
+              <td><input type="number" min="0" max="40" inputmode="numeric" data-net-correct="social" value="0"></td>
+              <td><input type="number" min="0" max="40" inputmode="numeric" data-net-wrong="social" value="0"></td>
+              <td><strong data-net-result="social">0,00</strong></td>
+            </tr>
+            <tr data-net-row="religion">
+              <td>Din</td>
+              <td><input type="number" min="0" max="40" inputmode="numeric" data-net-correct="religion" value="0"></td>
+              <td><input type="number" min="0" max="40" inputmode="numeric" data-net-wrong="religion" value="0"></td>
+              <td><strong data-net-result="religion">0,00</strong></td>
+            </tr>
+            <tr data-net-row="foreign">
+              <td>Yabancı Dil</td>
+              <td><input type="number" min="0" max="40" inputmode="numeric" data-net-correct="foreign" value="0"></td>
+              <td><input type="number" min="0" max="40" inputmode="numeric" data-net-wrong="foreign" value="0"></td>
+              <td><strong data-net-result="foreign">0,00</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="net-calc-summary">
+        <div><span>Toplam Doğru</span><strong id="netCalcTotalCorrect">0</strong></div>
+        <div><span>Toplam Yanlış</span><strong id="netCalcTotalWrong">0</strong></div>
+        <div><span>Toplam Net</span><strong id="netCalcTotalNet">0,00</strong></div>
+      </div>
+
+      <div class="net-calc-actions">
+        <button class="clear-button" id="netCalcResetBtn" type="button">Temizle</button>
+        <button class="save-button" id="netCalcApplyBtn" type="button">Satıra Aktar</button>
+      </div>
+      <div id="trialNetCalcNote" class="form-inline-warning" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script src="storage-safe.js"></script>
+  <script src="unsaved-guard.js"></script>
+
+  <script src="deneme.js"></script>
+  <script src="common-ui.js"></script>
+</body>
+</html>

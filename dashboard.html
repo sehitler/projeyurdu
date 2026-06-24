@@ -1,0 +1,1100 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Şehitler Proje Yurdu - Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mobile-responsive.css" />
+  <link rel="stylesheet" href="color-refresh.css" />
+  <style>
+    :root {
+      --dash-blue: #003b63;
+      --dash-turq: #12b8c8;
+      --dash-soft: #f6fbfd;
+      --dash-line: #dbeaf1;
+      --dash-text: #21475f;
+      --dash-muted: #6b7f8d;
+      --dash-green: #20a66a;
+      --dash-orange: #f59e0b;
+      --dash-red: #dc2626;
+      --dash-purple: #6d5dfc;
+    }
+
+    .dashboard-page .detail-shell {
+      width: min(1500px,calc(100vw - 296px));
+      max-width: 1500px;
+      padding-top: 6px !important;
+    }
+
+    .dashboard-page .student-top-card {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 10px;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+    }
+
+    .dashboard-page .student-headline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+      min-width: 0;
+    }
+
+    .dashboard-page .student-headline h1 {
+      flex-basis: 100%;
+      margin: 4px 0 0;
+      color: #213044;
+      font-size: 26px;
+      font-weight: 950;
+      line-height: 1.05;
+      letter-spacing: -.02em;
+    }
+
+    .dashboard-page .student-headline p {
+      flex-basis: 100%;
+      margin: 4px 0 0;
+      color: #29445a;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .dashboard-page .detail-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: #1f3a4d;
+      letter-spacing: .03em;
+    }
+
+    .dashboard-page .page-home-button {
+      display: none !important;
+    }
+
+    .dashboard-panel,
+    .dashboard-panel *,
+    .dashboard-page .student-top-card,
+    .dashboard-page .student-top-card * {
+      box-sizing: border-box;
+    }
+
+    .dashboard-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      color: var(--dash-text);
+      min-width: 0;
+    }
+
+    .dash-hero {
+      overflow: hidden;
+      border: 1px solid var(--dash-line);
+      border-radius: 20px;
+      background: linear-gradient(135deg,#ffffff,#f4fcff);
+      box-shadow: 0 12px 24px rgba(0,65,92,.08);
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: minmax(0,1fr) minmax(210px,250px);
+      align-items: center;
+      gap: 18px;
+    }
+
+    .dash-hero h1 {
+      margin: 0;
+      color: var(--dash-blue);
+      font-size: 24px;
+      font-weight: 950;
+      letter-spacing: -.02em;
+      line-height: 1.1;
+    }
+
+    .dash-hero p {
+      margin: 5px 0 0;
+      color: var(--dash-muted);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.4;
+      max-width: 780px;
+    }
+
+    .dash-capacity {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid #cde7ef;
+      border-radius: 16px;
+      background: #fff;
+      padding: 13px 14px;
+      box-shadow: 0 8px 18px rgba(0,65,92,.06);
+    }
+
+    .dash-capacity strong {
+      display: block;
+      color: var(--dash-blue);
+      font-size: 24px;
+      font-weight: 950;
+      line-height: 1.05;
+    }
+
+    .dash-capacity span {
+      font-size: 12px;
+      color: var(--dash-muted);
+      font-weight: 900;
+    }
+
+    .dash-bar {
+      width: 100%;
+      height: 12px;
+      background: #eef6f9;
+      border: 1px solid #d8edf4;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .dash-bar i {
+      display: block;
+      height: 100%;
+      max-width: 100%;
+      width: 0%;
+      background: linear-gradient(90deg,#12b8c8,#0f94a8);
+      border-radius: 999px;
+      transition: width .25s ease;
+    }
+
+    .dash-section {
+      overflow: hidden;
+      border: 1px solid var(--dash-line);
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 10px 22px rgba(0,65,92,.06);
+      padding: 14px 16px;
+    }
+
+    .dash-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .dash-section-head > div {
+      min-width: 0;
+    }
+
+    .dash-section h2 {
+      margin: 0;
+      color: var(--dash-blue);
+      font-size: 18px;
+      font-weight: 950;
+      line-height: 1.15;
+    }
+
+    .dash-section small {
+      display: block;
+      margin-top: 4px;
+      color: var(--dash-muted);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .dash-pill {
+      flex-shrink: 0;
+      border: 1px solid #cde7ef;
+      background: #f4fbfd;
+      color: var(--dash-blue);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 950;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(4,minmax(0,1fr));
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .dash-grid.three {
+      grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    .dash-grid.two {
+      grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .metric-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid #ddebf1;
+      border-radius: 16px;
+      background: linear-gradient(180deg,#fff,#f9fdff);
+      padding: 12px 13px;
+      min-height: 84px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .metric-card .label {
+      color: var(--dash-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      font-weight: 950;
+      line-height: 1.2;
+    }
+
+    .metric-card .value {
+      color: var(--dash-blue);
+      font-size: 24px;
+      font-weight: 950;
+      line-height: 1;
+    }
+
+    .metric-card .sub {
+      color: #6d8190;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mini-row {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) auto;
+      grid-template-areas: "name detail" "bar bar";
+      align-items: center;
+      column-gap: 12px;
+      row-gap: 8px;
+      border: 1px solid #e4eff4;
+      background: linear-gradient(180deg,#ffffff,#fbfdff);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 850;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .mini-row b {
+      grid-area: name;
+      display: block;
+      min-width: 0;
+      color: var(--dash-blue);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+
+    .mini-row span {
+      grid-area: detail;
+      display: block;
+      min-width: 0;
+      max-width: 100%;
+      color: var(--dash-muted);
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+
+    .mini-row .bar {
+      grid-area: bar;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      height: 10px;
+      background: #eef6f9;
+      border: 1px solid #dcecf2;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-row .bar i {
+      display: block;
+      height: 100%;
+      max-width: 100%;
+      width: 0%;
+      background: linear-gradient(90deg,#12b8c8,#0f94a8);
+      border-radius: 999px;
+    }
+
+    .rank-list {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 10px;
+    }
+
+    .rank-item {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid #e1edf3;
+      border-radius: 15px;
+      background: #fbfdff;
+      padding: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .rank-item b {
+      color: var(--dash-blue);
+      font-size: 13px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .rank-item span {
+      color: var(--dash-muted);
+      font-size: 12px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .trend-grid {
+      display: grid;
+      grid-template-columns: repeat(6,minmax(0,1fr));
+      gap: 8px;
+      align-items: end;
+      min-height: 130px;
+      padding: 8px 2px 2px;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .trend-col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .trend-col i {
+      display: block;
+      width: min(42px,72%);
+      min-width: 14px;
+      max-width: 42px;
+      min-height: 6px;
+      border-radius: 12px 12px 4px 4px;
+      background: linear-gradient(180deg,var(--dash-turq),#0f94a8);
+      box-shadow: inset 0 -1px 0 rgba(0,0,0,.06);
+    }
+
+    .trend-col b {
+      font-size: 11px;
+      color: var(--dash-blue);
+      font-weight: 950;
+      line-height: 1;
+    }
+
+    .trend-col span {
+      max-width: 100%;
+      font-size: 10px;
+      color: var(--dash-muted);
+      font-weight: 850;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.1;
+    }
+
+    .analysis-board {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .analysis-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid #e1edf3;
+      border-radius: 16px;
+      background: #fbfdff;
+      padding: 12px;
+      min-height: 112px;
+    }
+
+    .analysis-card h3 {
+      margin: 0 0 10px;
+      color: var(--dash-blue);
+      font-size: 14px;
+      font-weight: 950;
+      line-height: 1.25;
+    }
+
+    .empty-note {
+      border: 1px dashed #b9d8e8;
+      border-radius: 16px;
+      background: #f8fdff;
+      color: #6f8592;
+      text-align: center;
+      padding: 16px;
+      font-weight: 900;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .status-good {
+      color: var(--dash-green) !important;
+    }
+
+    .status-mid {
+      color: var(--dash-orange) !important;
+    }
+
+    .status-bad {
+      color: var(--dash-red) !important;
+    }
+
+    .status-info {
+      color: var(--dash-turq) !important;
+    }
+
+    .dash-filter-panel {
+      overflow: hidden;
+      border: 1px solid #cfe7ef;
+      border-radius: 18px;
+      background: #ffffff;
+      box-shadow: 0 8px 18px rgba(0,65,92,.06);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .dash-filter-title {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .dash-filter-title strong {
+      color: var(--dash-blue);
+      font-size: 15px;
+      font-weight: 950;
+    }
+
+    .dash-filter-title span {
+      color: var(--dash-muted);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .dash-select-wrap {
+      position: relative;
+      min-width: 280px;
+      max-width: 420px;
+      flex: 1;
+    }
+
+    .dash-analysis-select {
+      width: 100%;
+      height: 42px;
+      border: 1px solid #bcdde8;
+      border-radius: 14px;
+      background: #f9fdff;
+      color: var(--dash-blue);
+      font-size: 14px;
+      font-weight: 900;
+      padding: 0 42px 0 14px;
+      outline: none;
+      appearance: auto;
+      cursor: pointer;
+    }
+
+    .dash-analysis-select:focus {
+      border-color: var(--dash-turq);
+      box-shadow: 0 0 0 4px rgba(18,184,200,.14);
+      background: #fff;
+    }
+
+    .dash-analysis-select option {
+      font-weight: 800;
+    }
+
+    .dash-select-empty {
+      display: none !important;
+    }
+
+    .dash-section.is-hidden {
+      display: none !important;
+    }
+
+    @media (max-width:1280px) {
+      .dashboard-page .detail-shell {
+        width: min(1500px,calc(100vw - 278px));
+      }
+
+      .dash-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+      }
+
+      .analysis-board {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+      }
+
+      .rank-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width:1180px) {
+      .dash-grid,
+      .dash-grid.three,
+      .dash-grid.two {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+      }
+
+      .analysis-board {
+        grid-template-columns: 1fr;
+      }
+
+      .dash-hero {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .dash-capacity {
+        min-width: 0;
+      }
+
+      .trend-grid {
+        grid-template-columns: repeat(6,minmax(0,1fr));
+      }
+    }
+
+    @media (max-width:900px) {
+      .dashboard-page .detail-shell {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+      }
+
+      .dash-filter-panel,
+      .dash-section-head {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .dash-select-wrap {
+        min-width: 0;
+        max-width: none;
+        width: 100%;
+      }
+    }
+
+    @media (max-width:620px) {
+      .dash-grid,
+      .dash-grid.three,
+      .dash-grid.two,
+      .analysis-board {
+        grid-template-columns: 1fr;
+      }
+
+      .mini-row {
+        grid-template-columns: minmax(0,1fr);
+        grid-template-areas: "name" "detail" "bar";
+      }
+
+      .mini-row span {
+        text-align: left;
+      }
+
+      .trend-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+      }
+
+      .trend-col i {
+        width: min(36px,68%);
+      }
+    }
+
+    .dashboard-page {
+      background: radial-gradient(circle at 20% 0%, rgba(18,184,200,.16), transparent 28%),
+            linear-gradient(135deg,#e9fbf8 0%,#f7fdff 48%,#eef8ff 100%);
+    }
+
+    .dashboard-page .detail-shell {
+      padding-bottom: 28px !important;
+    }
+
+    .dashboard-panel {
+      gap: 14px;
+    }
+
+    .dash-hero,
+    .dash-filter-panel,
+    .dash-section {
+      backdrop-filter: blur(10px);
+      border-color: rgba(188,221,232,.9);
+    }
+
+    .dash-hero {
+      position: relative;
+      box-shadow: 0 18px 42px rgba(0,65,92,.10);
+    }
+
+    .dash-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: 20px;
+      background: linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,0));
+    }
+
+    .dash-hero > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .dash-hero h1,
+    .dash-section h2 {
+      text-shadow: 0 1px 0 rgba(255,255,255,.75);
+    }
+
+    .dash-capacity {
+      background: linear-gradient(180deg,#ffffff,#f7fdff);
+    }
+
+    .dash-section {
+      box-shadow: 0 14px 32px rgba(0,65,92,.075);
+    }
+
+    .dash-section-head {
+      padding-bottom: 2px;
+    }
+
+    .metric-card,
+    .analysis-card {
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+
+    .metric-card:hover,
+    .analysis-card:hover {
+      transform: translateY(-1px);
+      border-color: #bfe3ec;
+      box-shadow: 0 12px 24px rgba(0,65,92,.07);
+    }
+
+    .metric-card .label,
+    .analysis-card h3 {
+      letter-spacing: .025em;
+    }
+
+    .metric-card .value {
+      font-size: clamp(22px,2vw,28px);
+    }
+
+    .dash-pill {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+    }
+
+    .mini-row {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+    }
+
+    .mini-row .bar,
+    .dash-bar {
+      box-shadow: inset 0 1px 2px rgba(0,65,92,.08);
+    }
+
+    .mini-row .bar i,
+    .dash-bar i {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.42);
+    }
+
+    .trend-grid {
+      min-height: 136px;
+    }
+
+    .trend-col i {
+      background: linear-gradient(180deg,#18c6d5,#0c8fa4);
+      box-shadow: 0 6px 12px rgba(18,184,200,.20), inset 0 1px 0 rgba(255,255,255,.35);
+    }
+
+    .trend-col b {
+      margin-top: 1px;
+    }
+
+    .empty-note {
+      background: linear-gradient(180deg,#ffffff,#f8fdff);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .metric-card,
+      .analysis-card {
+        transition: none;
+      }
+
+      .metric-card:hover,
+      .analysis-card:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="admin-body compact-page dashboard-page dashboard-professional">
+  <main class="detail-shell">
+    <section class="student-top-card compact-student-card">
+      <div class="student-headline">
+        <button class="app-back-arrow-button" type="button" aria-label="Bir önceki sayfaya dön" data-app-back data-back-fallback="admin.html"><span aria-hidden="true">↩</span></button>
+        <h1>Dashboard</h1>
+        <p>Yurt, akademik takip, kitap, keyfiyet ve muhasebe genel analiz ekranı</p>
+      </div>
+    </section>
+
+    <section class="dashboard-panel">
+      <div class="dash-hero">
+        <div>
+          <h1>Genel Yönetim Dashboard</h1>
+          <p>Talebe doluluğu, akademik seviye, deneme-test trendleri, kitap okuma, yurt keyfiyeti ve muhasebe başlıkları tek ekranda.</p>
+        </div>
+        <div class="dash-capacity">
+          <span>Yurt Kapasitesi</span>
+          <strong><span id="capacityActive">0</span> / 49</strong>
+          <div class="dash-bar"><i id="capacityBar"></i></div>
+          <span id="capacityText">Doluluk %0</span>
+        </div>
+      </div>
+
+      <div class="dash-filter-panel" aria-label="Dashboard analiz seçimi">
+        <div class="dash-filter-title">
+          <strong>Analiz Seçimi</strong>
+          <span>Görmek istediğin dashboard bölümünü seç.</span>
+        </div>
+        <div class="dash-select-wrap">
+          <select id="dashboardAnalysisSelect" class="dash-analysis-select">
+            <option value="" selected>İşlem Seçiniz</option>
+            <option value="talebeSection">Talebe & Doluluk</option>
+            <option value="eokulSection">E-Okul Analizi</option>
+            <option value="denemeSection">Deneme Değerlendirme</option>
+            <option value="testSection">Test Takip Analizi</option>
+            <option value="bookSection">Kitap Okuma Analizi</option>
+            <option value="keyfiyetSection">Yurt Keyfiyeti</option>
+            <option value="muhasebeSection">Muhasebe Özeti</option>
+            <option value="all">Tüm Analizler</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="dashboardSelectEmpty" class="dash-select-empty">İşlem Seçiniz seçiliyken tüm analizler görüntülenir; isterseniz açılır menüden tek bir analiz alanı seçebilirsiniz.</div>
+
+      <section class="dash-section" id="talebeSection">
+        <div class="dash-section-head"><div><h2>Talebe & Doluluk</h2><small>Kapasite 49 olarak alınır; kayıt artış oranı ay bazında hesaplanır.</small></div><span class="dash-pill" id="studentCountPill">0 talebe</span></div>
+        <div class="dash-grid">
+          <article class="metric-card"><span class="label">Aktif Talebe</span><strong class="value" id="totalStudents">0</strong><span class="sub">Sistemde kayıtlı aktif talebe</span></article>
+          <article class="metric-card"><span class="label">Boş Kontenjan</span><strong class="value" id="emptyCapacity">49</strong><span class="sub">Kalan kapasite</span></article>
+          <article class="metric-card"><span class="label">Doluluk Oranı</span><strong class="value" id="occupancyRate">%0</strong><span class="sub">49 kişilik kapasiteye göre</span></article>
+          <article class="metric-card"><span class="label">Yeni Kayıt Nispeti</span><strong class="value" id="monthlyGrowthRate">%0</strong><span class="sub">Son ay / önceki ay karşılaştırması</span></article>
+        </div>
+        <div class="analysis-board" style="margin-top:12px">
+          <div class="analysis-card"><h3>Aylara Göre Yeni Kayıt</h3><div class="trend-grid" id="registrationTrend"></div></div>
+          <div class="analysis-card"><h3>Sınıf Dağılımı</h3><div class="mini-list" id="classDistribution"></div></div>
+          <div class="analysis-card"><h3>Mesul Dağılımı</h3><div class="mini-list" id="mentorDistribution"></div></div>
+        </div>
+      </section>
+
+      <section class="dash-section" id="eokulSection">
+        <div class="dash-section-head"><div><h2>E-Okul Analizi</h2><small>Talebe yurt ortalaması, ders ortalamaları, dönem/yıl sonu, belge ve zayıf oranları.</small></div><span class="dash-pill" id="eokulPill">Akademik</span></div>
+        <div class="dash-grid">
+          <article class="metric-card"><span class="label">Yurt Ortalama</span><strong class="value" id="schoolYearAvg">0,0</strong><span class="sub">Yıl sonu ortalaması</span></article>
+          <article class="metric-card"><span class="label">1. Dönem</span><strong class="value" id="term1Avg">0,0</strong><span class="sub">Ders saati ağırlıklı</span></article>
+          <article class="metric-card"><span class="label">2. Dönem</span><strong class="value" id="term2Avg">0,0</strong><span class="sub">Ders saati ağırlıklı</span></article>
+          <article class="metric-card"><span class="label">Belge Alma Oranı</span><strong class="value" id="certificateRate">%0</strong><span class="sub">Ortalama 70 ve üzeri</span></article>
+          <article class="metric-card"><span class="label">Zayıflı Oranı</span><strong class="value" id="weakRate">%0</strong><span class="sub">Zayıf dersi olan talebe</span></article>
+          <article class="metric-card"><span class="label">En Yüksek Ortalama</span><strong class="value" id="topEokulAvg">0,0</strong><span class="sub" id="topEokulName">-</span></article>
+          <article class="metric-card"><span class="label">En Düşük Ortalama</span><strong class="value" id="lowEokulAvg">0,0</strong><span class="sub" id="lowEokulName">-</span></article>
+          <article class="metric-card"><span class="label">Ders Sayısı</span><strong class="value" id="courseCount">0</strong><span class="sub">Not girilen farklı ders</span></article>
+        </div>
+        <div class="analysis-board" style="margin-top:12px">
+          <div class="analysis-card"><h3>Ders Ortalamaları</h3><div class="mini-list" id="courseAverages"></div></div>
+          <div class="analysis-card"><h3>En Yüksekten En Düşüğe Talebe</h3><div class="mini-list" id="studentAverageRank"></div></div>
+          <div class="analysis-card"><h3>Belge / Zayıf Notları</h3><div class="mini-list" id="certificateNotes"></div></div>
+        </div>
+      </section>
+
+      <section class="dash-section" id="denemeSection">
+        <div class="dash-section-head"><div><h2>Deneme Değerlendirme</h2><small>Talebe yükseliş/düşüş trendi, düştüğü/yükseldiği dersler, net ve puan ortalamaları.</small></div><span class="dash-pill" id="denemePill">Deneme</span></div>
+        <div class="dash-grid">
+          <article class="metric-card"><span class="label">Ortalama Net</span><strong class="value" id="trialNetAvg">0,0</strong><span class="sub">Tüm denemeler</span></article>
+          <article class="metric-card"><span class="label">Ortalama Puan</span><strong class="value" id="trialScoreAvg">0,0</strong><span class="sub">Girilen puan/hesaplanan puan</span></article>
+          <article class="metric-card"><span class="label">Yükseliş Trend</span><strong class="value" id="trialRisingCount">0</strong><span class="sub">Son denemelerde artış</span></article>
+          <article class="metric-card"><span class="label">Düşüş Trend</span><strong class="value" id="trialFallingCount">0</strong><span class="sub">Takip gereken talebe</span></article>
+        </div>
+        <div class="analysis-board" style="margin-top:12px">
+          <div class="analysis-card"><h3>Yükselişteki Talebeler</h3><div class="mini-list" id="trialRisingStudents"></div></div>
+          <div class="analysis-card"><h3>Düşüşteki Talebeler</h3><div class="mini-list" id="trialFallingStudents"></div></div>
+          <div class="analysis-card"><h3>Ders Net Analizi</h3><div class="mini-list" id="trialSubjectAnalysis"></div></div>
+        </div>
+      </section>
+
+      <section class="dash-section" id="testSection">
+        <div class="dash-section-head"><div><h2>Test Takip Analizi</h2><small>İyi olan dersler, düşük dersler, zayıf konular ve çalışılması gereken alanlar.</small></div><span class="dash-pill" id="testPill">Test</span></div>
+        <div class="dash-grid">
+          <article class="metric-card"><span class="label">Toplam Soru</span><strong class="value" id="testTotalQuestion">0</strong><span class="sub">Tüm test kayıtları</span></article>
+          <article class="metric-card"><span class="label">Toplam Doğru</span><strong class="value" id="testTotalCorrect">0</strong><span class="sub">Doğru sayısı</span></article>
+          <article class="metric-card"><span class="label">Toplam Yanlış</span><strong class="value" id="testTotalWrong">0</strong><span class="sub">Yanlış sayısı</span></article>
+          <article class="metric-card"><span class="label">Başarı</span><strong class="value" id="testSuccessRate">%0</strong><span class="sub">Doğru / toplam soru</span></article>
+        </div>
+        <div class="analysis-board" style="margin-top:12px">
+          <div class="analysis-card"><h3>İyi Olan Dersler</h3><div class="mini-list" id="testBestSubjects"></div></div>
+          <div class="analysis-card"><h3>Düşük Olan Dersler</h3><div class="mini-list" id="testWeakSubjects"></div></div>
+          <div class="analysis-card"><h3>Çalışılması Gereken Konular</h3><div class="mini-list" id="testStudyTopics"></div></div>
+        </div>
+      </section>
+
+      <section class="dash-section" id="bookSection">
+        <div class="dash-section-head"><div><h2>Kitap Okuma Analizi</h2><small>En çok okuyan, en hızlı okuyan, en fazla/az sayfa ve kitap başına okuma süresi.</small></div><span class="dash-pill" id="bookPill">Kitap</span></div>
+        <div class="dash-grid">
+          <article class="metric-card"><span class="label">Toplam Kitap</span><strong class="value" id="bookTotal">0</strong><span class="sub">Bitirilen/girilen kitap</span></article>
+          <article class="metric-card"><span class="label">Toplam Sayfa</span><strong class="value" id="bookPages">0</strong><span class="sub">Okunan sayfa</span></article>
+          <article class="metric-card"><span class="label">Kitap Başına Gün</span><strong class="value" id="bookAvgDay">0</strong><span class="sub">Ortalama okuma süresi</span></article>
+          <article class="metric-card"><span class="label">Bu Ay Okunan</span><strong class="value" id="bookThisMonth">0</strong><span class="sub">Bu ay biten kayıt</span></article>
+        </div>
+        <div class="analysis-board" style="margin-top:12px">
+          <div class="analysis-card"><h3>En Çok / En Az Okuyan</h3><div class="mini-list" id="bookReaderRank"></div></div>
+          <div class="analysis-card"><h3>En Hızlı / En Yavaş Okuyan</h3><div class="mini-list" id="bookSpeedRank"></div></div>
+          <div class="analysis-card"><h3>Sayfa Liderleri</h3><div class="mini-list" id="bookPageRank"></div></div>
+        </div>
+      </section>
+
+      <section class="dash-section" id="keyfiyetSection">
+        <div class="dash-section-head"><div><h2>Yurt Keyfiyeti</h2><small>Ay ay yurt keyfiyet ortalaması, yurdu yükseltenler ve düşürenler.</small></div><span class="dash-pill" id="keyfiyetPill">Keyfiyet</span></div>
+        <div class="dash-grid three">
+          <article class="metric-card"><span class="label">Genel Keyfiyet</span><strong class="value" id="keyfiyetAvg">0</strong><span class="sub">Tüm kriter ortalaması</span></article>
+          <article class="metric-card"><span class="label">Yurdu Yükseltenler</span><strong class="value" id="keyfiyetTopCount">0</strong><span class="sub">En yüksek ortalamalar</span></article>
+          <article class="metric-card"><span class="label">Yurdu Düşürenler</span><strong class="value" id="keyfiyetLowCount">0</strong><span class="sub">Takip gerektirenler</span></article>
+        </div>
+        <div class="analysis-board" style="margin-top:12px">
+          <div class="analysis-card"><h3>Aylara Göre Analiz</h3><div class="mini-list" id="keyfiyetMonths"></div></div>
+          <div class="analysis-card"><h3>Yurdu Yükseltenler</h3><div class="mini-list" id="keyfiyetTopStudents"></div></div>
+          <div class="analysis-card"><h3>Yurdu Düşürenler</h3><div class="mini-list" id="keyfiyetLowStudents"></div></div>
+        </div>
+      </section>
+
+      <section class="dash-section" id="muhasebeSection">
+        <div class="dash-section-head"><div><h2>Muhasebe Özeti</h2><small>Muhasebe menüsündeki Ramazan, Kurban, Öğretmen ve Talebe başlıkları için özet alanı.</small></div><span class="dash-pill">Muhasebe</span></div>
+        <div class="dash-grid">
+          <article class="metric-card"><span class="label">Ramazan</span><strong class="value" id="muhRamazan">0</strong><span class="sub">İftar / Sahur / Hedefler</span></article>
+          <article class="metric-card"><span class="label">Kurban</span><strong class="value" id="muhKurban">0</strong><span class="sub">Hisse ve satış kartları</span></article>
+          <article class="metric-card"><span class="label">Öğretmen</span><strong class="value" id="muhOgretmen">0</strong><span class="sub">Sözleşme / Veri / Ödeme</span></article>
+          <article class="metric-card"><span class="label">Talebe</span><strong class="value" id="muhTalebe">0</strong><span class="sub">Sözleşme / Veli geliri</span></article>
+        </div>
+        <div class="empty-note" style="margin-top:12px">Muhasebe kartlarının içi henüz boş olduğu için burada şimdilik kayıt sayıları ve hazır başlıklar gösterilir. İçerik eklendiğinde otomatik özetlenebilir.</div>
+      </section>
+    </section>
+  </main>
+
+  <script src="storage-safe.js"></script>
+  <script src="common-ui.js"></script>
+  <script>
+  (function(){
+    if (sessionStorage.getItem("adminLoggedIn") !== "true") location.href = "index.html";
+    const STUDENT_KEY = "spy_students";
+    const EXIT_KEY = "spy_exit_students";
+    const CAPACITY = 49;
+    const $ = (id) => document.getElementById(id);
+    const setupDashboardAnalysisSelect = () => {
+      const select = $('dashboardAnalysisSelect');
+      const empty = $('dashboardSelectEmpty');
+      const sections = ['talebeSection','eokulSection','denemeSection','testSection','bookSection','keyfiyetSection','muhasebeSection'];
+      const apply = () => {
+        const value = select ? select.value : '';
+        sections.forEach(id => {
+          const el = $(id);
+          if (!el) return;
+          // İşlem Seçiniz varsayılanında tüm analizler görüntülenir.
+          const visible = !value || value === 'all' || value === id;
+          el.classList.toggle('is-hidden', !visible);
+        });
+        if (empty) empty.style.display = 'none';
+      };
+      if (select) select.addEventListener('change', apply);
+      apply();
+    };
+    const read = (key, fallback) => { try { const v = JSON.parse(localStorage.getItem(key) || ""); return v ?? fallback; } catch { return fallback; } };
+    const readStudents = () => window.SPYDataStore?.readStudents ? window.SPYDataStore.readStudents() : read(STUDENT_KEY, []);
+    const students = Array.isArray(readStudents()) ? readStudents() : [];
+    const exits = Array.isArray(read(EXIT_KEY, [])) ? read(EXIT_KEY, []) : [];
+    setupDashboardAnalysisSelect();
+    const fmt = (n, d=1) => { const x=Number(n||0); return Number.isFinite(x) ? x.toFixed(d).replace('.', ',') : '0,0'; };
+    const intFmt = (n) => new Intl.NumberFormat('tr-TR').format(Math.round(Number(n)||0));
+    const pct = (num, den) => den > 0 ? Math.round((num/den)*100) : 0;
+    const avg = (arr) => arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : 0;
+    const clamp = (v,min=0,max=100)=>Math.max(min,Math.min(max,Number(v)||0));
+    const nameOf = (s) => s?.name || s?.adSoyad || 'İsimsiz Talebe';
+    const classOf = (s) => s?.className || s?.sinif || '-';
+    const mentorOf = (s) => s?.mentor || s?.etutMesulu || s?.mesul || '-';
+    function setText(id, value){ const el=$(id); if(el) el.textContent = value; }
+    function setBar(id, value){ const el=$(id); if(el) el.style.width = `${clamp(value)}%`; }
+    function empty(msg='Veri yok'){ return `<div class="empty-note">${msg}</div>`; }
+    function renderList(id, rows, max=8){
+      const el=$(id); if(!el) return;
+      if(!rows || !rows.length){ el.innerHTML = empty(); return; }
+      el.innerHTML = rows.slice(0,max).map(r=>{
+        const value = Number(r.value ?? r.percent ?? 0);
+        const w = clamp(r.percent ?? value);
+        return `<div class="mini-row"><b title="${String(r.name||'-').replace(/"/g,'&quot;')}">${r.name||'-'}</b><span>${r.detail||''}</span><div class="bar"><i style="width:${w}%"></i></div></div>`;
+      }).join('');
+      window.SPYApplyRateColors?.();
+    }
+    function renderTrend(id, rows){
+      const el=$(id); if(!el) return;
+      if(!rows || !rows.length){ el.innerHTML = empty(); return; }
+      const max = Math.max(...rows.map(r=>r.count), 1);
+      el.innerHTML = rows.map(r=>`<div class="trend-col"><i style="height:${Math.max(6, Math.round((r.count/max)*78))}px"></i><b>${r.count}</b><span>${r.label}</span></div>`).join('');
+      window.SPYApplyRateColors?.();
+    }
+    function countBy(items, fn){ const m=new Map(); items.forEach(x=>{ const k=fn(x)||'-'; m.set(k,(m.get(k)||0)+1); }); return [...m.entries()].map(([name,count])=>({name, detail:`${count} talebe`, value:count, percent: pct(count, items.length||1)})).sort((a,b)=>b.value-a.value); }
+
+    // Talebe + doluluk
+    const active = students.length;
+    setText('capacityActive', intFmt(active));
+    setText('capacityText', `Doluluk %${pct(active, CAPACITY)}`);
+    setBar('capacityBar', pct(active, CAPACITY));
+    setText('studentCountPill', `${active} talebe`);
+    setText('totalStudents', intFmt(active));
+    setText('emptyCapacity', intFmt(Math.max(0, CAPACITY-active)));
+    setText('occupancyRate', `%${pct(active, CAPACITY)}`);
+    renderList('classDistribution', countBy(students, classOf));
+    renderList('mentorDistribution', countBy(students, mentorOf));
+    function monthKey(d){ const date = d ? new Date(d) : null; if(!date || Number.isNaN(date.getTime())) return ''; return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}`; }
+    const now = new Date();
+    const months = Array.from({length:6},(_,i)=>{ const d=new Date(now.getFullYear(), now.getMonth()-5+i, 1); return {key:monthKey(d), label:d.toLocaleDateString('tr-TR',{month:'short'})}; });
+    const regCounts = months.map(m=>({label:m.label, count: students.filter(s => monthKey(s.createdAt || s.createdDate || s.registrationDate || s.kayitTarihi || s.entryDate) === m.key).length}));
+    const last = regCounts.at(-1)?.count || 0, prev = regCounts.at(-2)?.count || 0;
+    setText('monthlyGrowthRate', prev>0 ? `%${Math.round(((last-prev)/prev)*100)}` : (last>0 ? '%100' : '%0'));
+    renderTrend('registrationTrend', regCounts);
+
+    // E-Okul
+    function n(v){ const x=Number(String(v??'').replace(',','.')); return Number.isFinite(x) ? x : 0; }
+    function courseAvg(row){ const vals=['s1','s2','e1','e2','e3','p1','p2'].map(k=>n(row?.[k])).filter(v=>v>0); return avg(vals); }
+    function hasScore(row){ return ['s1','s2','e1','e2','e3','p1','p2'].some(k=>n(row?.[k])>0); }
+    function weighted(rows){ const valid=(rows||[]).filter(r=>r?.courseName && hasScore(r)); const totalH=valid.reduce((s,r)=>s+Math.max(1,n(r.lessonHour)),0); return totalH ? valid.reduce((s,r)=>s+courseAvg(r)*Math.max(1,n(r.lessonHour)),0)/totalH : 0; }
+    function yearAvg(s){ const t1=weighted(s?.grades?.term1||[]), t2=weighted(s?.grades?.term2||[]); if(t1 && t2) return (t1+t2)/2; return t1 || t2 || n(s?.yearAverage) || n(s?.finalAverage) || 0; }
+    const eRows = students.map(s=>({student:s, t1:weighted(s?.grades?.term1||[]), t2:weighted(s?.grades?.term2||[]), year:yearAvg(s)})).filter(x=>x.year||x.t1||x.t2);
+    setText('schoolYearAvg', fmt(avg(eRows.map(x=>x.year).filter(Boolean))));
+    setText('term1Avg', fmt(avg(eRows.map(x=>x.t1).filter(Boolean))));
+    setText('term2Avg', fmt(avg(eRows.map(x=>x.t2).filter(Boolean))));
+    setText('certificateRate', `%${pct(eRows.filter(x=>x.year>=70).length, eRows.length)}`);
+    const weakStudents = eRows.filter(x => [...(x.student?.grades?.term1||[]), ...(x.student?.grades?.term2||[])].some(r=>hasScore(r) && courseAvg(r)<50));
+    setText('weakRate', `%${pct(weakStudents.length, eRows.length)}`);
+    const sortedE=[...eRows].sort((a,b)=>b.year-a.year);
+    setText('topEokulAvg', fmt(sortedE[0]?.year || 0)); setText('topEokulName', sortedE[0] ? nameOf(sortedE[0].student) : '-');
+    setText('lowEokulAvg', fmt(sortedE.at(-1)?.year || 0)); setText('lowEokulName', sortedE.at(-1) ? nameOf(sortedE.at(-1).student) : '-');
+    const courseMap = new Map();
+    students.forEach(s=>[...(s?.grades?.term1||[]),...(s?.grades?.term2||[])].forEach(r=>{ if(r?.courseName && hasScore(r)){ const key=r.courseName.trim(); if(!courseMap.has(key)) courseMap.set(key,[]); courseMap.get(key).push(courseAvg(r)); }}));
+    setText('courseCount', String(courseMap.size));
+    renderList('courseAverages', [...courseMap.entries()].map(([name,vals])=>({name, detail:fmt(avg(vals)), value:avg(vals), percent:avg(vals)})).sort((a,b)=>b.value-a.value));
+    renderList('studentAverageRank', sortedE.map(x=>({name:nameOf(x.student), detail:fmt(x.year), value:x.year, percent:x.year})), 10);
+    renderList('certificateNotes', [
+      {name:'Belge alabilecek talebe', detail:`${eRows.filter(x=>x.year>=70).length} kişi`, percent:pct(eRows.filter(x=>x.year>=70).length,eRows.length)},
+      {name:'Zayıflı talebe', detail:`${weakStudents.length} kişi`, percent:pct(weakStudents.length,eRows.length)},
+      {name:'Takip gereken', detail:`${eRows.filter(x=>x.year && x.year<70).length} kişi`, percent:pct(eRows.filter(x=>x.year && x.year<70).length,eRows.length)}
+    ]);
+
+    // Deneme
+    const trialSubjects = [['turkish','Türkçe'],['social','Sosyal'],['religion','Din'],['language','Dil'],['math','Matematik'],['science','Fen']];
+    const maxNet={turkish:20,social:10,religion:10,language:10,math:20,science:20};
+    function rowNet(row){ return trialSubjects.reduce((s,[k])=>s+Math.min(n(row?.[k]), maxNet[k]||20),0); }
+    const allTrials = students.flatMap(s => (Array.isArray(s.trialRows)?s.trialRows:[]).filter(r=>r && (r.examName||r.date||rowNet(r)||n(r.score))).map(r=>({student:s,row:r,net:rowNet(r),score:n(r.score)})));
+    setText('trialNetAvg', fmt(avg(allTrials.map(x=>x.net).filter(v=>v>0))));
+    setText('trialScoreAvg', fmt(avg(allTrials.map(x=>x.score).filter(v=>v>0))));
+    const trend = students.map(s=>{ const rows=(s.trialRows||[]).filter(r=>rowNet(r)>0).slice(-2); if(rows.length<2) return null; return {student:s, diff: rowNet(rows[1])-rowNet(rows[0]), last:rowNet(rows[1])}; }).filter(Boolean);
+    const rising=trend.filter(x=>x.diff>0).sort((a,b)=>b.diff-a.diff), falling=trend.filter(x=>x.diff<0).sort((a,b)=>a.diff-b.diff);
+    setText('trialRisingCount', rising.length); setText('trialFallingCount', falling.length);
+    renderList('trialRisingStudents', rising.map(x=>({name:nameOf(x.student), detail:`+${fmt(x.diff)} net`, percent:Math.min(100,x.last)})));
+    renderList('trialFallingStudents', falling.map(x=>({name:nameOf(x.student), detail:`${fmt(x.diff)} net`, percent:Math.min(100,x.last)})));
+    const subjTrial = trialSubjects.map(([k,label])=>({name:label, detail:fmt(avg(allTrials.map(x=>Math.min(n(x.row[k]), maxNet[k]||20)).filter(v=>v>0)))+' net', value:avg(allTrials.map(x=>Math.min(n(x.row[k]), maxNet[k]||20)).filter(v=>v>0)), percent:pct(avg(allTrials.map(x=>Math.min(n(x.row[k]), maxNet[k]||20)).filter(v=>v>0)), maxNet[k]||20)})).sort((a,b)=>b.value-a.value);
+    renderList('trialSubjectAnalysis', subjTrial);
+
+    // Test takip
+    const testRecords = Array.isArray(read('testTakipKayitlari', [])) ? read('testTakipKayitlari', []) : [];
+    function extractRows(payload){ if(!payload) return []; if(Array.isArray(payload.rows)) return payload.rows; if(Array.isArray(payload.lessons)) return payload.lessons; if(Array.isArray(payload.dersler)) return payload.dersler; return []; }
+    const testRows = testRecords.flatMap(rec => extractRows(rec).map(r=>({rec,row:r})));
+    function qOf(r){ return n(r.questionCount ?? r.soru ?? r.soruSayisi ?? r.total ?? r.question); }
+    function cOf(r){ return n(r.correctCount ?? r.correct ?? r.dogru ?? r.dogruSayisi); }
+    function wOf(r){ return n(r.wrongCount ?? r.wrong ?? r.yanlis ?? r.yanlisSayisi); }
+    function subOf(r){ return r.subject || r.ders || r.lesson || r.dersAdi || 'Ders Seçilmedi'; }
+    function topicOf(r){ return r.topic || r.konu || r.mainTopic || r.altKonu || r.subTopic || 'Konu Seçilmedi'; }
+    const tq=testRows.reduce((s,x)=>s+qOf(x.row),0), tc=testRows.reduce((s,x)=>s+cOf(x.row),0), tw=testRows.reduce((s,x)=>s+wOf(x.row),0);
+    setText('testTotalQuestion', intFmt(tq)); setText('testTotalCorrect', intFmt(tc)); setText('testTotalWrong', intFmt(tw)); setText('testSuccessRate', `%${pct(tc,tq)}`);
+    const testSubjectMap=new Map(), testTopicMap=new Map();
+    testRows.forEach(x=>{ const s=subOf(x.row); const t=topicOf(x.row); if(!testSubjectMap.has(s)) testSubjectMap.set(s,{q:0,c:0,w:0}); if(!testTopicMap.has(t)) testTopicMap.set(t,{q:0,c:0,w:0, subject:s}); const a=testSubjectMap.get(s), b=testTopicMap.get(t); a.q+=qOf(x.row); a.c+=cOf(x.row); a.w+=wOf(x.row); b.q+=qOf(x.row); b.c+=cOf(x.row); b.w+=wOf(x.row); });
+    const testSubRows=[...testSubjectMap.entries()].map(([name,v])=>({name, detail:`%${pct(v.c,v.q)} • ${v.c}/${v.q}`, value:pct(v.c,v.q), percent:pct(v.c,v.q)})).filter(x=>x.detail.includes('/'));
+    renderList('testBestSubjects', [...testSubRows].sort((a,b)=>b.value-a.value));
+    renderList('testWeakSubjects', [...testSubRows].sort((a,b)=>a.value-b.value));
+    renderList('testStudyTopics', [...testTopicMap.entries()].map(([name,v])=>({name, detail:`${v.subject} • %${pct(v.c,v.q)}`, value:pct(v.c,v.q), percent:pct(v.c,v.q)})).filter(x=>x.value<70).sort((a,b)=>a.value-b.value));
+
+    // Kitap
+    const books = students.flatMap(s => (s.bookRecords||[]).filter(r=>r && (r.bookName||r.pageCount||r.startDate||r.endDate)).map(r=>({student:s,row:r})));
+    function days(r){ if(!r.startDate || !r.endDate) return 0; const a=new Date(r.startDate), b=new Date(r.endDate); if(Number.isNaN(a)||Number.isNaN(b)||b<a) return 0; return Math.max(1, Math.round((b-a)/86400000)+1); }
+    const totalPages=books.reduce((s,x)=>s+n(x.row.pageCount),0), totalDays=books.reduce((s,x)=>s+days(x.row),0);
+    setText('bookTotal', intFmt(books.length)); setText('bookPages', intFmt(totalPages)); setText('bookAvgDay', books.length ? fmt(totalDays/books.length) : '0');
+    const thisMonth = new Date().toISOString().slice(0,7); setText('bookThisMonth', books.filter(x=>String(x.row.endDate||'').slice(0,7)===thisMonth).length);
+    const bookByStudent = students.map(s=>{ const b=books.filter(x=>x.student===s); const pages=b.reduce((sum,x)=>sum+n(x.row.pageCount),0); const d=b.reduce((sum,x)=>sum+days(x.row),0); return {student:s, count:b.length, pages, day:d, speed:d ? pages/d : 0}; });
+    renderList('bookReaderRank', bookByStudent.filter(x=>x.count).sort((a,b)=>b.count-a.count).map(x=>({name:nameOf(x.student), detail:`${x.count} kitap`, percent:Math.min(100,x.count*10)})));
+    renderList('bookSpeedRank', bookByStudent.filter(x=>x.speed).sort((a,b)=>b.speed-a.speed).map(x=>({name:nameOf(x.student), detail:`${fmt(x.speed)} sf/gün`, percent:Math.min(100,x.speed*3)})));
+    renderList('bookPageRank', bookByStudent.filter(x=>x.pages).sort((a,b)=>b.pages-a.pages).map(x=>({name:nameOf(x.student), detail:`${intFmt(x.pages)} sayfa`, percent:Math.min(100,x.pages/10)})));
+
+    // Keyfiyet
+    const keyMonths=['Ağustos','Eylül','Ekim','Kasım','Aralık','Ocak','Şubat','Mart','Nisan','Mayıs','Haziran'];
+    function keyScores(s){ const vals=[]; (s.keyfiyetRows||[]).forEach(r=>{ keyMonths.forEach(m=>{ const v=n(r?.scores?.[m]); if(v>0) vals.push(v); }); }); return vals; }
+    const keyStudentRows=students.map(s=>({student:s, avg:avg(keyScores(s))})).filter(x=>x.avg>0).sort((a,b)=>b.avg-a.avg);
+    setText('keyfiyetAvg', fmt(avg(keyStudentRows.map(x=>x.avg)))); setText('keyfiyetTopCount', keyStudentRows.filter(x=>x.avg>=80).length); setText('keyfiyetLowCount', keyStudentRows.filter(x=>x.avg && x.avg<60).length);
+    const monthRows = keyMonths.map(m=>{ const vals=[]; students.forEach(s=>(s.keyfiyetRows||[]).forEach(r=>{ const v=n(r?.scores?.[m]); if(v>0) vals.push(v); })); return {name:m, detail:fmt(avg(vals)), value:avg(vals), percent:avg(vals)}; }).filter(x=>x.value>0);
+    renderList('keyfiyetMonths', monthRows);
+    renderList('keyfiyetTopStudents', keyStudentRows.map(x=>({name:nameOf(x.student), detail:fmt(x.avg), percent:x.avg})));
+    renderList('keyfiyetLowStudents', [...keyStudentRows].reverse().map(x=>({name:nameOf(x.student), detail:fmt(x.avg), percent:x.avg})));
+
+    // Muhasebe placeholder counts
+    const muhKeys = Object.keys(localStorage).filter(k=>k.toLocaleLowerCase('tr-TR').includes('muhasebe'));
+    setText('muhRamazan', muhKeys.filter(k=>k.toLocaleLowerCase('tr-TR').includes('ramazan')).length);
+    setText('muhKurban', muhKeys.filter(k=>k.toLocaleLowerCase('tr-TR').includes('kurban')).length);
+    setText('muhOgretmen', muhKeys.filter(k=>k.toLocaleLowerCase('tr-TR').includes('ogretmen') || k.toLocaleLowerCase('tr-TR').includes('öğretmen')).length);
+    setText('muhTalebe', muhKeys.filter(k=>k.toLocaleLowerCase('tr-TR').includes('talebe')).length);
+
+    const refreshDashboardOnStudentListChange = () => {
+      clearTimeout(window.__dashboardStudentRefreshTimer);
+      window.__dashboardStudentRefreshTimer = setTimeout(() => location.reload(), 80);
+    };
+    window.addEventListener('spy:student-list-changed', refreshDashboardOnStudentListChange);
+    window.addEventListener('storage', (event) => {
+      if (event.key === STUDENT_KEY || event.key === EXIT_KEY) refreshDashboardOnStudentListChange();
+    });
+  })();
+  </script>
+</body>
+</html>

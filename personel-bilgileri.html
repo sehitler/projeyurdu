@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Şehitler Proje Yurdu - Personel Bilgileri</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mobile-responsive.css" />
+  <link rel="stylesheet" href="color-refresh.css" />
+</head>
+<body class="admin-body compact-page personel-info-page">
+  <main class="detail-shell">
+    <section class="detail-hero small-hero personel-info-hero">
+      <div class="personel-info-hero-content">
+        <div class="personel-info-hero-topline">
+          <button class="app-back-arrow-button" type="button" aria-label="Bir önceki sayfaya dön" data-app-back data-back-fallback="yonetim-paneli.html"><span aria-hidden="true">↩</span></button>
+          <h1>Personel Bilgileri</h1>
+        </div>
+        <p class="personel-info-note">Personel bilgileri için ayrılmış boş alan.</p>
+      </div>
+    </section>
+
+    <section class="personel-info-card">
+      <div class="personel-info-table-head">
+        <div>
+          <h2>Personel Bilgileri</h2>
+          <p>Personel sıra no, ad soyad, görev ve etüt bilgileri buradan görüntülenir.</p>
+        </div>
+        <button class="personel-add-button" id="personelAddBtn" type="button">
+          <span class="personel-add-icon" aria-hidden="true">＋</span>
+          <span>Personel Ekle</span>
+        </button>
+      </div>
+
+      <div class="personel-info-table-wrap">
+        <table class="personel-info-table">
+          <thead>
+            <tr>
+              <th>Sıra No</th>
+              <th>Adı Soyadı</th>
+              <th>Görevi</th>
+              <th>Etüdü</th>
+              <th>Sil</th>
+            </tr>
+          </thead>
+          <tbody id="personelInfoTableBody">
+            <tr>
+              <td colspan="5" class="personel-empty-row">Henüz personel kaydı yok.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="storage-safe.js"></script>
+  <script src="common-ui.js"></script>
+  <script src="personel-bilgileri.js"></script>
+
+  <section class="personel-add-modal hidden" id="personelAddModal" aria-hidden="true">
+    <div class="personel-add-backdrop" id="personelAddBackdrop"></div>
+
+    <article class="personel-add-panel" role="dialog" aria-modal="true" aria-labelledby="personelAddTitle">
+      <header class="personel-add-head">
+        <div>
+          <p>Şehitler Proje Yurdu</p>
+          <h2 id="personelAddTitle">Personel Ekle</h2>
+          <span>Personel bilgilerini giriniz.</span>
+        </div>
+
+        <button class="personel-modal-close" id="personelModalCloseBtn" type="button">Kapat</button>
+      </header>
+
+      <form class="personel-add-form" id="personelAddForm">
+        <label>
+          <span>Adı Soyadı</span>
+          <input id="personelName" type="text" placeholder="Ad soyad" />
+        </label>
+
+        <div class="personel-duty-block">
+          <div class="personel-duty-head">
+            <span>Görevi</span>
+            <button id="personelDutyAddBtn" class="personel-duty-add-btn" type="button">＋ Görev Ekle</button>
+          </div>
+          <div id="personelDutyList" class="personel-duty-list"></div>
+        </div>
+
+        <label>
+          <span>Etüdü</span>
+          <select id="personelStudy">
+            <option value="">Etüt seçiniz</option>
+            <option>Tüm Sınıflar</option>
+            <option>5. Sınıf</option>
+            <option>6. Sınıf</option>
+            <option>7. Sınıf</option>
+            <option>8. Sınıf</option>
+          </select>
+        </label>
+      </form>
+
+      <footer class="personel-add-actions">
+        <button class="personel-modal-clear" id="personelClearBtn" type="button">Temizle</button>
+        <button class="personel-modal-update" id="personelUpdateBtn" type="button">Güncelle</button>
+        <button class="personel-modal-save" id="personelSaveBtn" type="button">Kaydet</button>
+      </footer>
+    </article>
+  </section>
+
+</body>
+</html>

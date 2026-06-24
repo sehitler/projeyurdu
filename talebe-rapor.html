@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Şehitler Proje Yurdu - Talebe Rapor</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mobile-responsive.css" />
+  <link rel="stylesheet" href="color-refresh.css" />
+</head>
+<body class="admin-body compact-page talebe-report-page">
+  <main class="detail-shell">
+    <section class="detail-hero small-hero talebe-rapor-hero">
+      <div class="talebe-rapor-hero-content">
+        <div class="talebe-rapor-hero-topline">
+          <button class="app-back-arrow-button" type="button" aria-label="Bir önceki sayfaya dön" data-app-back data-back-fallback="admin.html"><span aria-hidden="true">↩</span></button>
+          <h1>Talebe Görüşme Raporları</h1>
+        </div>
+        <p class="talebe-rapor-hero-note">Talebelerin görüşme raporlarını görüntüleyin, takip edin ve yeni rapor oluşturun.</p>
+      </div>
+    </section>
+
+    <section class="talebe-report-card compact-card">
+      <nav class="tabs compact-tabs status-tabs">
+        <button class="tab active" type="button" disabled>Talebe Rapor</button>
+        <button class="tab" type="button" disabled>E-Okul</button>
+        <button class="tab" type="button" disabled>Test</button>
+        <button class="tab" type="button" disabled>Deneme</button>
+        <button class="tab" type="button" disabled>Kitap</button>
+        <button class="tab" type="button" disabled>Rehberlik</button>
+        <button class="tab" type="button" disabled>Keyfiyet</button>
+        <button class="tab extra-tab" type="button" disabled><span class="tab-icon accounting" aria-hidden="true"></span><span class="tab-label">Muhasebe</span></button>
+        <button class="tab extra-tab" type="button" disabled><span class="tab-icon receipt" aria-hidden="true"></span><span class="tab-label">Zayiat Bilgisi</span></button>
+        <button class="tab extra-tab" type="button" disabled><span class="tab-icon settings" aria-hidden="true"></span><span class="tab-label">Moderatör</span></button>
+      </nav>
+
+      <div class="talebe-report-top">
+        <div>
+          <h2>Talebe Rapor Listesi</h2>
+          <p>İsim listesi üzerinden talebeye ait görüşme raporu oluşturabilirsiniz.</p>
+        </div>
+      </div>
+
+      <div class="talebe-report-table-wrap">
+        <table class="talebe-report-table">
+          <thead>
+            <tr>
+              <th>Sıra No</th>
+              <th>Adı Soyadı</th>
+              <th>Sınıfı</th>
+              <th>Son Rapor Tarihi</th>
+              <th>Rapor Adedi</th>
+              <th>Rapor Görüntüle</th>
+            </tr>
+          </thead>
+          <tbody id="talebeReportListBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <section class="report-a4-modal hidden" id="reportA4Modal" aria-hidden="true">
+    <div class="report-a4-backdrop" id="reportA4Backdrop"></div>
+
+    <article class="report-viewer-panel clean-report-modal" role="dialog" aria-modal="true" aria-labelledby="reportViewerTitle">
+      <header class="report-viewer-head">
+        <div>
+          <p class="report-viewer-label">Şehitler Proje Yurdu</p>
+          <h2 id="reportViewerTitle">Rapor Görüntüleme</h2>
+          <p id="reportViewerStudentInfo">Talebe seçilmedi.</p>
+        </div>
+
+        <div class="report-viewer-head-actions">
+          <button class="report-viewer-add" id="reportViewerAddBtn" type="button">Rapor Ekle</button>
+          <button class="report-viewer-close" id="reportViewerCloseBtn" type="button">Kapat</button>
+        </div>
+      </header>
+
+      <div class="report-viewer-list" id="reportViewerList"></div>
+
+      <section class="report-add-form-shell hidden" id="reportAddFormShell">
+        <div class="report-add-form-head">
+          <h3 id="reportAddFormTitle">Yeni Rapor Ekle</h3>
+          <p>Görüşme tarihi, görüşme notları ve görüşme personellerini giriniz.</p>
+        </div>
+
+        <form class="report-add-form" id="reportAddForm">
+          <div class="report-add-top-row full">
+            <label class="report-add-field">
+              <span>Görüşme Tarihi</span>
+              <input id="newReportMeetingDate" type="date" />
+            </label>
+
+            <label class="report-add-field">
+              <span>Risk Durumu</span>
+              <select id="newReportRiskStatus">
+                <option value="Çok Riskli">Çok Riskli</option>
+                <option value="Riskli">Riskli</option>
+                <option value="Dikkat">Dikkat</option>
+                <option value="Normal" selected>Normal</option>
+                <option value="İyi">İyi</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="report-add-reasons full" id="newReportReasonList"></div>
+
+          <div class="report-add-person-grid full">
+            <label class="report-add-field">
+              <span>Yurt Eğitim Mesulü</span>
+              <select id="newReportPerson1" class="report-personel-select"><option value="">Personel seçiniz</option></select>
+            </label>
+            <label class="report-add-field">
+              <span>Dahili Ders Mesulü</span>
+              <select id="newReportPerson2" class="report-personel-select"><option value="">Personel seçiniz</option></select>
+            </label>
+            <label class="report-add-field">
+              <span>Etüt Mesulü</span>
+              <select id="newReportPerson3" class="report-personel-select"><option value="">Personel seçiniz</option></select>
+            </label>
+            <label class="report-add-field">
+              <span>Yurt Mesulü</span>
+              <select id="newReportPerson4" class="report-personel-select"><option value="">Personel seçiniz</option></select>
+            </label>
+          </div>
+        </form>
+
+        <footer class="report-add-actions">
+          <button class="report-add-secondary" id="newReportAddNoteBtn" type="button">Görüşme Notu Ekle</button>
+          <button class="report-add-cancel" id="newReportCancelBtn" type="button">İptal</button>
+          <button class="report-add-clear" id="newReportClearBtn" type="button">Temizle</button>
+          <button class="report-add-save" id="newReportSaveBtn" type="button">Kaydet</button>
+        </footer>
+      </section>
+    </article>
+  </section>
+
+  <script src="storage-safe.js"></script>
+  <script src="common-ui.js"></script>
+  <script src="unsaved-guard.js"></script>
+  <script src="talebe-rapor.js"></script>
+</body>
+</html>
